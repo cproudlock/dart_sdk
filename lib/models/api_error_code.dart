@@ -133,6 +133,8 @@ enum ApiErrorCode {
   channelTypeConversionNotSupported('CHANNEL_TYPE_CONVERSION_NOT_SUPPORTED'),
   @JsonValue('COMMUNICATION_DISABLED')
   communicationDisabled('COMMUNICATION_DISABLED'),
+  @JsonValue('COMMUNITY_MEMBER_DMS_DISABLED')
+  communityMemberDmsDisabled('COMMUNITY_MEMBER_DMS_DISABLED'),
   @JsonValue('CONNECTION_ALREADY_EXISTS')
   connectionAlreadyExists('CONNECTION_ALREADY_EXISTS'),
   @JsonValue('CONNECTION_INITIATION_TOKEN_INVALID')
@@ -481,6 +483,8 @@ enum ApiErrorCode {
   ssoProviderUnavailable('SSO_PROVIDER_UNAVAILABLE'),
   @JsonValue('SSO_REQUIRED')
   ssoRequired('SSO_REQUIRED'),
+  @JsonValue('LOCAL_SIGN_IN_METHOD_REQUIRED')
+  localSignInMethodRequired('LOCAL_SIGN_IN_METHOD_REQUIRED'),
   @JsonValue('STORE_BILLING_UNAVAILABLE')
   storeBillingUnavailable('STORE_BILLING_UNAVAILABLE'),
   @JsonValue('STORE_NOTIFICATION_UNAUTHORIZED')
