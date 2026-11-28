@@ -6,6 +6,7 @@ import 'package:fluxer_dart/models/guild_member_response.dart';
 import 'package:fluxer_dart/models/guild_role_response.dart';
 import 'package:fluxer_dart/models/guild_sticker_response.dart';
 import 'package:fluxer_dart/models/message_response_schema.dart';
+import 'package:fluxer_dart/models/operator_pass_passes_response.dart';
 import 'package:fluxer_dart/models/relationship_response.dart';
 import 'package:fluxer_dart/models/thread_member_response.dart';
 import 'package:fluxer_dart/models/user_partial_response.dart';
@@ -22,7 +23,8 @@ class ReadyEvent extends GatewayEvent {
   const ReadyEvent({
     required this.sessionId,
     required this.user,
-    required this.rawGuilds,
+    this.guilds = const <GuildCreateData>[],
+    this.unavailableGuilds = const <ReadyUnavailableGuild>[],
     required this.privateChannels,
     required this.relationships,
     required this.readStates,
@@ -36,13 +38,18 @@ class ReadyEvent extends GatewayEvent {
     this.users,
     this.authSessionIdHash,
     this.rtcRegions,
+    this.webauthnCredentials,
+    this.latitude,
+    this.longitude,
     this.droppedItems = 0,
+    this.prepared,
   });
 
   final String sessionId;
   final UserPrivateResponse user;
 
-  final List<Map<String, dynamic>> rawGuilds;
+  final List<GuildCreateData> guilds;
+  final List<ReadyUnavailableGuild> unavailableGuilds;
   final List<ChannelResponse> privateChannels;
   final List<RelationshipResponse> relationships;
   final UserSettingsResponse? userSettings;
@@ -56,7 +63,36 @@ class ReadyEvent extends GatewayEvent {
   final List<Map<String, dynamic>>? users;
   final String? authSessionIdHash;
   final List<Map<String, dynamic>>? rtcRegions;
+  final List<WebAuthnCredentialResponse>? webauthnCredentials;
+  final String? latitude;
+  final String? longitude;
   final int droppedItems;
+  final Object? prepared;
+
+  ReadyEvent withPrepared(Object? prepared) => ReadyEvent(
+    sessionId: sessionId,
+    user: user,
+    guilds: guilds,
+    unavailableGuilds: unavailableGuilds,
+    privateChannels: privateChannels,
+    relationships: relationships,
+    readStates: readStates,
+    presences: presences,
+    userSettings: userSettings,
+    userGuildSettings: userGuildSettings,
+    notes: notes,
+    countryCode: countryCode,
+    pinnedDms: pinnedDms,
+    favoriteMemes: favoriteMemes,
+    users: users,
+    authSessionIdHash: authSessionIdHash,
+    rtcRegions: rtcRegions,
+    webauthnCredentials: webauthnCredentials,
+    latitude: latitude,
+    longitude: longitude,
+    droppedItems: droppedItems,
+    prepared: prepared,
+  );
 }
 
 class ResumedEvent extends GatewayEvent {
@@ -124,20 +160,28 @@ class MessageCreateEvent extends GatewayEvent {
     this.guildId,
     this.channelType,
     this.member,
+    this.mentionMembers = const <GuildMemberResponse>[],
   });
 
   final MessageResponseSchema message;
   final String? guildId;
   final int? channelType;
   final GuildMemberResponse? member;
+  final List<GuildMemberResponse> mentionMembers;
 }
 
 class MessageUpdateEvent extends GatewayEvent {
-  const MessageUpdateEvent({required this.message, this.guildId, this.member});
+  const MessageUpdateEvent({
+    required this.message,
+    this.guildId,
+    this.member,
+    this.mentionMembers = const <GuildMemberResponse>[],
+  });
 
   final MessageResponseSchema message;
   final String? guildId;
   final GuildMemberResponse? member;
+  final List<GuildMemberResponse> mentionMembers;
 }
 
 class MessageDeleteEvent extends GatewayEvent {
@@ -717,6 +761,13 @@ class GuildCountEntry {
   final int onlineCount;
 }
 
+class GuildHealthUpdateEvent extends GatewayEvent {
+  const GuildHealthUpdateEvent({required this.guildId, required this.degraded});
+
+  final String guildId;
+  final bool degraded;
+}
+
 class GuildCountsUpdateEvent extends GatewayEvent {
   const GuildCountsUpdateEvent({required this.counts});
 
@@ -858,6 +909,12 @@ class FavoriteMemeDeleteEvent extends GatewayEvent {
 
 class SessionsReplaceEvent extends GatewayEvent {
   const SessionsReplaceEvent();
+}
+
+class OperatorPassUpdateEvent extends GatewayEvent {
+  const OperatorPassUpdateEvent({required this.passes});
+
+  final OperatorPassPassesResponse passes;
 }
 
 class GatewayErrorEvent extends GatewayEvent {

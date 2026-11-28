@@ -5,6 +5,7 @@ import 'package:fluxer_dart/models/guild_member_response.dart';
 import 'package:fluxer_dart/models/guild_role_response.dart';
 import 'package:fluxer_dart/models/guild_sticker_response.dart';
 import 'package:fluxer_dart/models/message_response_schema.dart';
+import 'package:fluxer_dart/models/operator_pass_passes_response.dart';
 import 'package:fluxer_dart/models/relationship_response.dart';
 import 'package:fluxer_dart/models/thread_member_response.dart';
 import 'package:fluxer_dart/models/user_partial_response.dart';
@@ -30,11 +31,13 @@ class EventParser {
           guildId: data['guild_id'] as String?,
           channelType: (data['channel_type'] as num?)?.toInt(),
           member: _parseEmbeddedMember(data['member'], user: data['author']),
+          mentionMembers: _parseMentionMembers(data['mentions']),
         ),
         'MESSAGE_UPDATE' => MessageUpdateEvent(
           message: MessageResponseSchema.fromJson(data),
           guildId: data['guild_id'] as String?,
           member: _parseEmbeddedMember(data['member'], user: data['author']),
+          mentionMembers: _parseMentionMembers(data['mentions']),
         ),
         'MESSAGE_DELETE' => MessageDeleteEvent(
           channelId: data['channel_id'] as String,
@@ -306,6 +309,9 @@ class EventParser {
         ),
 
         'GUILD_SYNC' => GuildSyncEvent(guild: GuildCreateData.fromJson(data)),
+        'OPERATOR_PASS_UPDATE' => OperatorPassUpdateEvent(
+          passes: OperatorPassPassesResponse.fromJson(data),
+        ),
         'GUILD_MEMBERS_CHUNK' => GuildMembersChunkEvent(
           guildId: data['guild_id'] as String,
           members: (data['members'] as List<dynamic>)
@@ -376,6 +382,10 @@ class EventParser {
           durationMs: (data['duration_ms'] as num).toInt(),
           contentType: data['content_type'] as String,
           guildId: data['guild_id'] as String?,
+        ),
+        'GUILD_HEALTH_UPDATE' => GuildHealthUpdateEvent(
+          guildId: data['guild_id'] as String,
+          degraded: data['degraded'] as bool? ?? false,
         ),
         'GUILD_COUNTS_UPDATE' => GuildCountsUpdateEvent(
           counts: _parseGuildCountEntries(data['counts']),
@@ -458,10 +468,30 @@ class EventParser {
     }
   }
 
-  ReadyEvent _parseReady(Map<String, dynamic> data) {
-    final rawGuildsList = data['guilds'] as List<dynamic>? ?? [];
-    final rawGuilds = rawGuildsList.whereType<Map<String, dynamic>>().toList();
+  List<GuildMemberResponse> _parseMentionMembers(Object? mentions) {
+    if (mentions is! List) {
+      return const <GuildMemberResponse>[];
+    }
+    final List<GuildMemberResponse> members = <GuildMemberResponse>[];
+    for (final Object? mention in mentions) {
+      if (mention is! Map<String, dynamic>) {
+        continue;
+      }
+      final GuildMemberResponse? member = _parseEmbeddedMember(
+        mention['member'],
+        user: <String, Object?>{
+          for (final MapEntry<String, dynamic> entry in mention.entries)
+            if (entry.key != 'member') entry.key: entry.value,
+        },
+      );
+      if (member != null) {
+        members.add(member);
+      }
+    }
+    return members;
+  }
 
+  ReadyEvent _parseReady(Map<String, dynamic> data) {
     final _DropCounter drops = _DropCounter();
     final privateChannels = _parseListSafe(
       data['private_channels'],
@@ -473,6 +503,44 @@ class EventParser {
       for (final Object? user in data['users'] as List<dynamic>? ?? const [])
         if (user is Map && user['id'] is String) user['id'] as String: user,
     };
+    final Object? self = data['user'];
+    if (self is Map && self['id'] is String) {
+      usersById.putIfAbsent(self['id'] as String, () => self);
+    }
+    final List<GuildCreateData> guilds = <GuildCreateData>[];
+    final List<ReadyUnavailableGuild> unavailableGuilds =
+        <ReadyUnavailableGuild>[];
+    for (final Object? rawGuild
+        in data['guilds'] as List<dynamic>? ?? const []) {
+      if (rawGuild is! Map<String, dynamic>) {
+        drops.count++;
+        continue;
+      }
+      final Object? id = rawGuild['id'];
+      if (rawGuild['unavailable'] == true) {
+        if (id is String) {
+          unavailableGuilds.add(
+            ReadyUnavailableGuild(
+              id: id,
+              hidden: rawGuild['unavailable_hidden'] == true,
+            ),
+          );
+        } else {
+          drops.count++;
+        }
+        continue;
+      }
+      try {
+        guilds.add(
+          GuildCreateData.fromJson(_withHydratedMembers(rawGuild, usersById)),
+        );
+      } catch (_) {
+        drops.count++;
+        if (id is String) {
+          unavailableGuilds.add(ReadyUnavailableGuild(id: id));
+        }
+      }
+    }
     final relationships = _parseListSafe(
       data['relationships'],
       (dynamic raw) => _parseRelationship(
@@ -523,10 +591,22 @@ class EventParser {
         ?.cast<Map<String, dynamic>>()
         .toList();
 
+    final List<WebAuthnCredentialResponse>? webauthnCredentials =
+        data['webauthn_credentials'] == null
+        ? null
+        : _parseListSafe(
+            data['webauthn_credentials'],
+            (dynamic e) => WebAuthnCredentialResponse.fromJson(
+              (e as Map).cast<String, Object?>(),
+            ),
+            drops: drops,
+          );
+
     return ReadyEvent(
       sessionId: data['session_id'] as String,
       user: UserPrivateResponse.fromJson(data['user'] as Map<String, dynamic>),
-      rawGuilds: rawGuilds,
+      guilds: guilds,
+      unavailableGuilds: unavailableGuilds,
       privateChannels: privateChannels,
       relationships: relationships,
       readStates: readStates,
@@ -540,8 +620,48 @@ class EventParser {
       users: users,
       authSessionIdHash: data['auth_session_id_hash'] as String?,
       rtcRegions: rtcRegions,
+      webauthnCredentials: webauthnCredentials,
+      latitude: switch (data['latitude']) {
+        final String value => value,
+        _ => null,
+      },
+      longitude: switch (data['longitude']) {
+        final String value => value,
+        _ => null,
+      },
       droppedItems: drops.count,
     );
+  }
+
+  static Map<String, dynamic> _withHydratedMembers(
+    Map<String, dynamic> rawGuild,
+    Map<String, Object?> usersById,
+  ) {
+    final Object? members = rawGuild['members'];
+    if (members is! List || usersById.isEmpty) {
+      return rawGuild;
+    }
+    List<Object?>? hydrated;
+    for (var i = 0; i < members.length; i++) {
+      final Object? member = members[i];
+      if (member is! Map<String, dynamic>) {
+        continue;
+      }
+      final Object? user = member['user'];
+      if (user is! Map || user.containsKey('username')) {
+        continue;
+      }
+      final Object? fullUser = usersById[user['id']];
+      if (fullUser == null) {
+        continue;
+      }
+      hydrated ??= List<Object?>.of(members);
+      hydrated[i] = <String, dynamic>{...member, 'user': fullUser};
+    }
+    if (hydrated == null) {
+      return rawGuild;
+    }
+    return <String, dynamic>{...rawGuild, 'members': hydrated};
   }
 
   static RelationshipResponse _parseRelationship(dynamic raw) {
