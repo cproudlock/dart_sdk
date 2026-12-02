@@ -53,6 +53,9 @@ import '../models/int32_type.dart';
 import '../models/my_guild_member_update_request.dart';
 import '../models/snowflake_type.dart';
 import '../models/sudo_verification_schema.dart';
+import '../models/voice_state_response.dart';
+import '../models/voice_state_update_self_request.dart';
+import '../models/voice_state_update_user_request.dart';
 
 part 'guilds_api.g.dart';
 
@@ -629,6 +632,58 @@ abstract class GuildsApi {
     @Body() GuildVanityUrlUpdateRequest? body,
   });
 
+  /// Get current user voice state.
+  ///
+  /// Get the voice state of the current user in the guild. Returns 404 when the user is not in voice.
+  ///
+  /// [guildId] - The ID of the guild.
+  @GET('/guilds/{guild_id}/voice-states/@me')
+  Future<VoiceStateResponse> getCurrentUserVoiceState({
+    @Path('guild_id') required SnowflakeType guildId,
+  });
+
+  /// Update current user voice state.
+  ///
+  /// Raise or lower a hand, accept or decline an invite to speak, or move yourself between the audience and the speakers of a stage you are in. suppress=false needs MUTE_MEMBERS and a request_to_speak_timestamp needs REQUEST_TO_SPEAK.
+  ///
+  /// [guildId] - The ID of the guild.
+  ///
+  /// [body] - Name not received - field will be skipped.
+  @PATCH('/guilds/{guild_id}/voice-states/@me')
+  Future<void> updateCurrentUserVoiceState({
+    @Path('guild_id') required SnowflakeType guildId,
+    @Body() required VoiceStateUpdateSelfRequest body,
+  });
+
+  /// Get user voice state.
+  ///
+  /// Get the voice state of a member of the guild. Returns 404 when the member is not in voice, or is in a channel where you lack VIEW_CHANNEL or CONNECT.
+  ///
+  /// [guildId] - The ID of the guild.
+  ///
+  /// [userId] - The ID of the user.
+  @GET('/guilds/{guild_id}/voice-states/{user_id}')
+  Future<VoiceStateResponse> getUserVoiceState({
+    @Path('guild_id') required SnowflakeType guildId,
+    @Path('user_id') required SnowflakeType userId,
+  });
+
+  /// Update user voice state.
+  ///
+  /// Invite a member of the audience to speak, make a bot a speaker, or move a speaker to the audience. Needs MUTE_MEMBERS on the stage.
+  ///
+  /// [guildId] - The ID of the guild.
+  ///
+  /// [userId] - The ID of the user.
+  ///
+  /// [body] - Name not received - field will be skipped.
+  @PATCH('/guilds/{guild_id}/voice-states/{user_id}')
+  Future<void> updateUserVoiceState({
+    @Path('guild_id') required SnowflakeType guildId,
+    @Path('user_id') required SnowflakeType userId,
+    @Body() required VoiceStateUpdateUserRequest body,
+  });
+
   /// List current user guilds.
   ///
   /// Requires guilds OAuth scope if using bearer token. Returns all guilds the user is a member of.
@@ -650,7 +705,7 @@ abstract class GuildsApi {
 
   /// Leave guild.
   ///
-  /// Removes the current user from the specified guild membership. When `delete_messages` is true, the caller's authored messages in the guild are deleted before leaving; that path requires sudo mode verification.
+  /// Removes the current user from the specified guild membership. When `delete_messages` is true, the caller's authored messages in the guild are deleted in the background, and that path requires sudo mode verification.
   ///
   /// [guildId] - The ID of the guild.
   ///
@@ -666,7 +721,7 @@ abstract class GuildsApi {
 
   /// Bulk delete my messages in guild.
   ///
-  /// Deletes every message the caller has authored across all channels of the specified guild. Caller must be a member of the guild and pass sudo mode verification.
+  /// Deletes every message the caller has authored across all channels of the specified guild. Caller must be a member of the guild and pass sudo mode verification. Returns 202 Accepted and deletes the messages in the background.
   ///
   /// [guildId] - The ID of the guild.
   ///

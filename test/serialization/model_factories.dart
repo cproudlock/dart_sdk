@@ -128,6 +128,9 @@ tolerantModelFactories = <String, Object Function(Map<String, Object?>)>{
   'ChannelUpdateRequestBodyVariant5PermissionOverwrites':
       ChannelUpdateRequestBodyVariant5PermissionOverwrites.fromJson,
   'ChannelUpdateRequestBodyVariant6': ChannelUpdateRequestBodyVariant6.fromJson,
+  'ChannelUpdateRequestBodyVariant6PermissionOverwrites':
+      ChannelUpdateRequestBodyVariant6PermissionOverwrites.fromJson,
+  'ChannelUpdateRequestBodyVariant7': ChannelUpdateRequestBodyVariant7.fromJson,
   'ChannelUpdateThreadParentRequestBody':
       ChannelUpdateThreadParentRequestBody.fromJson,
   'ClaimAccountRequest': ClaimAccountRequest.fromJson,
@@ -161,6 +164,9 @@ tolerantModelFactories = <String, Object Function(Map<String, Object?>)>{
   'CreateFavoriteMemeBodySchema': CreateFavoriteMemeBodySchema.fromJson,
   'CreateFavoriteMemeFromUrlBodySchema':
       CreateFavoriteMemeFromUrlBodySchema.fromJson,
+  'CreateGiftLinkRequest': CreateGiftLinkRequest.fromJson,
+  'CreateGiftLinksRequest': CreateGiftLinksRequest.fromJson,
+  'CreateGiftLinksResponse': CreateGiftLinksResponse.fromJson,
   'CreatePrivateChannelRequest': CreatePrivateChannelRequest.fromJson,
   'CrosspostSourceGuildResponse': CrosspostSourceGuildResponse.fromJson,
   'CrosspostSourceResponse': CrosspostSourceResponse.fromJson,
@@ -277,6 +283,8 @@ tolerantModelFactories = <String, Object Function(Map<String, Object?>)>{
   'GifMediaFormatInput': GifMediaFormatInput.fromJson,
   'GifRegisterShareRequest': GifRegisterShareRequest.fromJson,
   'GifResponse': GifResponse.fromJson,
+  'GiftClaimGuildResponse': GiftClaimGuildResponse.fromJson,
+  'GiftClaimRulesResponse': GiftClaimRulesResponse.fromJson,
   'GiftCodeMetadataResponse': GiftCodeMetadataResponse.fromJson,
   'GiftCodeResponse': GiftCodeResponse.fromJson,
   'GitHubWebhook': GitHubWebhook.fromJson,
@@ -373,6 +381,10 @@ tolerantModelFactories = <String, Object Function(Map<String, Object?>)>{
   'GuildRolePositionsRequestItem': GuildRolePositionsRequestItem.fromJson,
   'GuildRoleResponse': GuildRoleResponse.fromJson,
   'GuildRoleUpdateRequest': GuildRoleUpdateRequest.fromJson,
+  'GuildStageVoiceChannelCreateRequest':
+      GuildStageVoiceChannelCreateRequest.fromJson,
+  'GuildStageVoiceChannelCreateRequestPermissionOverwrites':
+      GuildStageVoiceChannelCreateRequestPermissionOverwrites.fromJson,
   'GuildStickerBulkCreateRequest': GuildStickerBulkCreateRequest.fromJson,
   'GuildStickerBulkCreateResponse': GuildStickerBulkCreateResponse.fromJson,
   'GuildStickerBulkCreateResponseFailed':
@@ -778,6 +790,9 @@ tolerantModelFactories = <String, Object Function(Map<String, Object?>)>{
   'SsoStartRequest': SsoStartRequest.fromJson,
   'SsoStartResponse': SsoStartResponse.fromJson,
   'SsoStatusResponse': SsoStatusResponse.fromJson,
+  'StageInstanceCreateRequest': StageInstanceCreateRequest.fromJson,
+  'StageInstanceResponse': StageInstanceResponse.fromJson,
+  'StageInstanceUpdateRequest': StageInstanceUpdateRequest.fromJson,
   'StartForumThreadRequest': StartForumThreadRequest.fromJson,
   'StartForumThreadResponse': StartForumThreadResponse.fromJson,
   'StartThreadFromMessageRequest': StartThreadFromMessageRequest.fromJson,
@@ -849,6 +864,7 @@ tolerantModelFactories = <String, Object Function(Map<String, Object?>)>{
   'UnregisterMobileDeviceRequest': UnregisterMobileDeviceRequest.fromJson,
   'UpdateConnectionRequest': UpdateConnectionRequest.fromJson,
   'UpdateFavoriteMemeBodySchema': UpdateFavoriteMemeBodySchema.fromJson,
+  'UpdateGiftClaimRulesRequest': UpdateGiftClaimRulesRequest.fromJson,
   'UpdatePremiumPerksDisabledRequest':
       UpdatePremiumPerksDisabledRequest.fromJson,
   'UpdateVoiceNodeRequest': UpdateVoiceNodeRequest.fromJson,
@@ -908,6 +924,9 @@ tolerantModelFactories = <String, Object Function(Map<String, Object?>)>{
   'VoiceP2pConnectionReportsRequestReports':
       VoiceP2pConnectionReportsRequestReports.fromJson,
   'VoiceServerHealthResponse': VoiceServerHealthResponse.fromJson,
+  'VoiceStateResponse': VoiceStateResponse.fromJson,
+  'VoiceStateUpdateSelfRequest': VoiceStateUpdateSelfRequest.fromJson,
+  'VoiceStateUpdateUserRequest': VoiceStateUpdateUserRequest.fromJson,
   'VoiceTurnServer': VoiceTurnServer.fromJson,
   'WebAuthnAuthenticateRequest': WebAuthnAuthenticateRequest.fromJson,
   'WebAuthnAuthenticationOptionsResponse':
