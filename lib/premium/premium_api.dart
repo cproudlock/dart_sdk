@@ -31,19 +31,19 @@ abstract class PremiumApi {
 
   /// Cancel pending subscription billing cycle change.
   ///
-  /// Cancels the authenticated user's pending premium billing cycle change without cancelling the active subscription.
+  /// Cancels a pending billing cycle change.
   @POST('/premium/cancel-pending-subscription-change')
   Future<void> cancelPendingSubscriptionChange();
 
   /// Cancel subscription.
   ///
-  /// Cancels the authenticated user's premium subscription at the end of the current billing period.
+  /// Cancels the premium subscription at the end of the billing period.
   @POST('/premium/cancel-subscription')
   Future<void> cancelSubscription();
 
   /// Change subscription billing cycle.
   ///
-  /// Switches the authenticated user between monthly and yearly billing for their active premium subscription.
+  /// Switches the subscription between monthly and yearly billing.
   ///
   /// [body] - Name not received - field will be skipped.
   @POST('/premium/change-subscription')
@@ -53,25 +53,25 @@ abstract class PremiumApi {
 
   /// Get current subscription price.
   ///
-  /// Returns the exact price the authenticated user is being billed for their active Stripe subscription, including whether they are on a grandfathered legacy rate.
+  /// Returns the price the current user pays for their subscription.
   @GET('/premium/current-subscription-price')
   Future<CurrentSubscriptionPriceResponse?> getCurrentSubscriptionPrice();
 
   /// Create customer portal.
   ///
-  /// Creates a session URL for the authenticated user to manage their Stripe subscription via the customer portal.
+  /// Creates a Stripe customer portal session for managing the subscription.
   @POST('/premium/customer-portal')
   Future<UrlResponse> createCustomerPortal();
 
   /// End premium grace period now.
   ///
-  /// Ends the post-cancel grace period immediately, downgrading the user from premium and clearing premium_since. Idempotent and safe to call when not in grace; returns success in either case. Use this when the user explicitly opts out of the 3-day recovery window.
+  /// Ends the grace period after cancellation and removes premium right away.
   @POST('/premium/grace/end')
   Future<SuccessResponse> endPremiumGracePeriod();
 
   /// Set premium perks disabled.
   ///
-  /// Temporarily disables or restores premium perks for the authenticated user while preserving actual subscription and billing state.
+  /// Turns premium perks off or back on without changing the subscription.
   ///
   /// [body] - Name not received - field will be skipped.
   @PATCH('/premium/perks-disabled')
@@ -81,7 +81,7 @@ abstract class PremiumApi {
 
   /// Get Stripe price IDs.
   ///
-  /// Retrieves Stripe price IDs for premium subscriptions based on geographic location.
+  /// Returns the Stripe price IDs for premium based on location.
   ///
   /// [countryCode] - Two-letter country code for regional pricing. Only used when the server cannot geolocate the request; otherwise the request GeoIP country wins.
   ///
@@ -94,13 +94,13 @@ abstract class PremiumApi {
 
   /// Reactivate subscription.
   ///
-  /// Reactivates a previously cancelled premium subscription for the authenticated user.
+  /// Reactivates a cancelled premium subscription.
   @POST('/premium/reactivate-subscription')
   Future<void> reactivateSubscription();
 
   /// Get premium state.
   ///
-  /// Returns the authenticated user actual premium entitlement, effective perk state, and mirrored billing data. When Stripe is enabled, missing payment-method mirror data may be repaired lazily.
+  /// Returns the premium entitlement, perk state and billing data of the current user.
   ///
   /// [countryCode] - Two-letter country code for regional pricing. Only used when the server cannot geolocate the request; otherwise the request GeoIP country wins.
   ///
@@ -111,44 +111,24 @@ abstract class PremiumApi {
     @Query('distribution') DistributionQueryParam? distribution,
   });
 
-  /// Get in-app purchase context.
-  ///
-  /// Returns the account token and the App Store and Google Play products the mobile apps may sell, plus the reason a new subscription is blocked, if any.
   @GET('/premium/store')
   Future<StoreBillingContextResponse> getStoreBillingContext();
 
-  /// Claim App Store transaction.
-  ///
-  /// Verifies a StoreKit 2 signed transaction, links the purchase to the authenticated account and applies it. Calling it again for the same purchase returns the same result. Finish the transaction after a 200 or a 400 or 403 error. Leave it unfinished after a 429, a 5xx or a network failure.
-  ///
   /// [body] - Name not received - field will be skipped.
   @POST('/premium/store/app-store/transactions')
   Future<StorePurchaseClaimResponse> claimAppStoreTransaction({
     @Body() required ClaimAppStoreTransactionRequest body,
   });
 
-  /// Claim Google Play purchase.
-  ///
-  /// Verifies a Google Play purchase token, links the purchase to the authenticated account, acknowledges it and applies it. Calling it again for the same purchase returns the same result.
-  ///
   /// [body] - Name not received - field will be skipped.
   @POST('/premium/store/google-play/purchases')
   Future<StorePurchaseClaimResponse> claimGooglePlayPurchase({
     @Body() required ClaimGooglePlayPurchaseRequest body,
   });
 
-  /// List in-app purchases.
-  ///
-  /// Returns the App Store and Google Play purchases linked to the authenticated account.
   @GET('/premium/store/purchases')
   Future<StorePurchaseListResponse> listStorePurchases();
 
-  /// Release in-app subscription.
-  ///
-  /// Unlinks an App Store or Google Play subscription from the authenticated account so another account can claim it. Requires sudo mode.
-  ///
-  /// [purchaseId] - The ID of the store purchase.
-  ///
   /// [body] - Name not received - field will be skipped.
   @DELETE('/premium/store/purchases/{purchase_id}')
   Future<void> releaseStorePurchase({
@@ -158,13 +138,10 @@ abstract class PremiumApi {
 
   /// Switch subscription to the current list price.
   ///
-  /// Moves the authenticated user's grandfathered premium subscription down to the current list price for the same currency and billing cycle, effective at the end of the current billing period. The target price is resolved on the server and the switch is refused unless it lowers the amount charged.
+  /// Moves a grandfathered subscription to the current list price from the next billing period.
   @POST('/premium/switch-to-list-price')
   Future<SwitchToListPriceResponse> switchSubscriptionToListPrice();
 
-  /// Rejoin visionary guild.
-  ///
-  /// Adds the authenticated user back to the visionary community guild after premium re-subscription.
   @POST('/premium/visionary/rejoin')
   Future<void> rejoinVisionaryGuild();
 }

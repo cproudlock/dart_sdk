@@ -932,6 +932,145 @@ void main() {
       expect(e.reactions, hasLength(2));
       expect(e.guildId, '300');
     });
+
+    test('MESSAGE_POLL_VOTE_ADD → MessagePollVoteAddEvent', () {
+      final event = parser.parse('MESSAGE_POLL_VOTE_ADD', <String, Object?>{
+        'channel_id': '200',
+        'message_id': '400',
+        'guild_id': '300',
+        'user_id': '100',
+        'answer_id': 2,
+      });
+
+      expect(event, isA<MessagePollVoteAddEvent>());
+      final e = event as MessagePollVoteAddEvent;
+      expect(e.channelId, '200');
+      expect(e.messageId, '400');
+      expect(e.guildId, '300');
+      expect(e.vote.userId, '100');
+      expect(e.vote.answerId, 2);
+    });
+
+    test('MESSAGE_POLL_VOTE_REMOVE keeps anonymous votes without a user', () {
+      final event = parser.parse('MESSAGE_POLL_VOTE_REMOVE', <String, Object?>{
+        'channel_id': '200',
+        'message_id': '400',
+        'answer_id': 1,
+      });
+
+      expect(event, isA<MessagePollVoteRemoveEvent>());
+      final e = event as MessagePollVoteRemoveEvent;
+      expect(e.vote.userId, isNull);
+      expect(e.vote.answerId, 1);
+      expect(e.guildId, isNull);
+    });
+
+    test(
+      'MESSAGE_POLL_VOTE_ADD keeps votes on hidden results without an answer',
+      () {
+        final event = parser.parse('MESSAGE_POLL_VOTE_ADD', <String, Object?>{
+          'channel_id': '200',
+          'message_id': '400',
+          'guild_id': '300',
+        });
+
+        expect(event, isA<MessagePollVoteAddEvent>());
+        final e = event as MessagePollVoteAddEvent;
+        expect(e.messageId, '400');
+        expect(e.vote.userId, isNull);
+        expect(e.vote.answerId, isNull);
+      },
+    );
+
+    test('MESSAGE_POLL_VOTE_*_MANY → batched vote events', () {
+      final data = <String, Object?>{
+        'channel_id': '200',
+        'message_id': '400',
+        'votes': [
+          {'user_id': '100', 'answer_id': 1},
+          {'user_id': null, 'answer_id': 3},
+          <String, Object?>{},
+        ],
+      };
+
+      final added =
+          parser.parse('MESSAGE_POLL_VOTE_ADD_MANY', data)
+              as MessagePollVoteAddManyEvent;
+      final removed =
+          parser.parse('MESSAGE_POLL_VOTE_REMOVE_MANY', data)
+              as MessagePollVoteRemoveManyEvent;
+
+      expect(added.votes.map((v) => v.answerId), [1, 3, null]);
+      expect(added.votes.map((v) => v.userId), ['100', null, null]);
+      expect(removed.votes.map((v) => v.answerId), [1, 3, null]);
+    });
+
+    test('MESSAGE_POLL_OWN_VOTES_UPDATE → MessagePollOwnVotesUpdateEvent', () {
+      final event = parser.parse(
+        'MESSAGE_POLL_OWN_VOTES_UPDATE',
+        <String, Object?>{
+          'channel_id': '200',
+          'message_id': '400',
+          'answer_ids': [1, 4],
+        },
+      );
+
+      expect(event, isA<MessagePollOwnVotesUpdateEvent>());
+      expect((event as MessagePollOwnVotesUpdateEvent).answerIds, [1, 4]);
+    });
+  });
+
+  group('Guild audit log and rate limits', () {
+    test('GUILD_AUDIT_LOG_ENTRY_CREATE → GuildAuditLogEntryCreateEvent', () {
+      final event = parser
+          .parse('GUILD_AUDIT_LOG_ENTRY_CREATE', <String, Object?>{
+            'guild_id': '300',
+            'id': '900',
+            'action_type': 22,
+            'user_id': '100',
+            'target_id': '200',
+            'reason': 'spam',
+          });
+
+      expect(event, isA<GuildAuditLogEntryCreateEvent>());
+      final e = event as GuildAuditLogEntryCreateEvent;
+      expect(e.guildId, '300');
+      expect(e.entry.id, '900');
+      expect(e.entry.userId, '100');
+      expect(e.entry.targetId, '200');
+      expect(e.entry.reason, 'spam');
+      expect(e.entry.options, isNull);
+      expect(e.entry.changes, isNull);
+    });
+
+    test('RATE_LIMITED → RateLimitedEvent', () {
+      final event = parser.parse('RATE_LIMITED', <String, Object?>{
+        'opcode': 8,
+        'retry_after': 12.5,
+        'meta': <String, Object?>{'guild_id': '300', 'nonce': 'n1'},
+      });
+
+      expect(event, isA<RateLimitedEvent>());
+      final e = event as RateLimitedEvent;
+      expect(e.opcode, 8);
+      expect(e.retryAfter, const Duration(milliseconds: 12500));
+      expect(e.guildId, '300');
+      expect(e.nonce, 'n1');
+    });
+
+    test('RATE_LIMITED on identify has empty meta', () {
+      final event =
+          parser.parse('RATE_LIMITED', <String, Object?>{
+                'opcode': 2,
+                'retry_after': 3,
+                'meta': <String, Object?>{},
+              })
+              as RateLimitedEvent;
+
+      expect(event.opcode, 2);
+      expect(event.retryAfter, const Duration(seconds: 3));
+      expect(event.guildId, isNull);
+    });
   });
 
   group('Channels (new events)', () {
@@ -1807,6 +1946,190 @@ void main() {
       expect(event, isA<FavoriteMemeDeleteEvent>());
       final e = event as FavoriteMemeDeleteEvent;
       expect(e.id, 'meme2');
+    });
+  });
+
+  group('Favorites', () {
+    Map<String, Object?> favoriteJson(String id, {String kind = 'gif'}) =>
+        <String, Object?>{
+          'id': id,
+          'kind': kind,
+          'name': 'Cat',
+          'alt_text': null,
+          'tags': <String>['cat'],
+          'url': 'https://cdn.example.com/$id.gif',
+          'proxy_url': null,
+          'width': 320,
+          'height': 240,
+          'duration': null,
+          'content_type': 'image/gif',
+          'content_hash': null,
+          'placeholder': null,
+          'nsfw': false,
+          'is_gifv': true,
+          'media': null,
+          'source': <String, Object?>{
+            'type': 'provider',
+            'channel_id': null,
+            'message_id': null,
+            'attachment_id': null,
+            'embed_index': null,
+            'embed_media': null,
+            'provider': 'klipy',
+            'slug': 'cat-1',
+            'url': 'https://klipy.com/gifs/cat-1',
+          },
+          'send_as': 'link',
+          'status': 'ready',
+          'stored': false,
+          'size': 0,
+          'favorited_at': '2026-12-01T10:00:00.000Z',
+          'last_used_at': null,
+        };
+
+    Map<String, Object?> bookmarkJson(String id) => <String, Object?>{
+      'id': id,
+      'kind': 'message',
+      'name': null,
+      'tags': <String>[],
+      'saved_at': '2026-12-01T10:00:00.000Z',
+      'snapshot_at': null,
+      'snapshot': 'full',
+      'snapshot_source': 'save',
+      'source': <String, Object?>{
+        'type': 'message',
+        'guild_id': null,
+        'channel_id': '10',
+        'message_id': '20',
+      },
+      'available': true,
+      'message': null,
+      'origin': <String, Object?>{
+        'kind': 'dm',
+        'guild': null,
+        'channel': <String, Object?>{'id': '10', 'name': null, 'type': 1},
+        'thread_parent': null,
+        'recipients': <Object?>[],
+      },
+    };
+
+    test('FAVORITE_ITEM_CREATE → FavoriteItemCreateEvent', () {
+      final event = parser.parse('FAVORITE_ITEM_CREATE', {
+        'item': favoriteJson('5'),
+        'version': '77',
+        'nonce': 'n1',
+      });
+
+      expect(event, isA<FavoriteItemCreateEvent>());
+      final e = event as FavoriteItemCreateEvent;
+      expect(e.item.id, '5');
+      expect(e.item.source.slug, 'cat-1');
+      expect(e.version, '77');
+      expect(e.nonce, 'n1');
+    });
+
+    test(
+      'FAVORITE_ITEM_CREATE with a bookmark → SavedMessageItemCreateEvent',
+      () {
+        final event = parser.parse('FAVORITE_ITEM_CREATE', {
+          'item': bookmarkJson('9'),
+        });
+
+        expect(event, isA<SavedMessageItemCreateEvent>());
+        expect(
+          (event as SavedMessageItemCreateEvent).item.source.messageId,
+          '20',
+        );
+      },
+    );
+
+    test('FAVORITE_ITEM_UPDATE splits media and bookmarks', () {
+      expect(
+        parser.parse('FAVORITE_ITEM_UPDATE', {
+          'item': favoriteJson('5'),
+          'version': '78',
+        }),
+        isA<FavoriteItemUpdateEvent>(),
+      );
+      expect(
+        parser.parse('FAVORITE_ITEM_UPDATE', {'item': bookmarkJson('9')}),
+        isA<SavedMessageItemUpdateEvent>(),
+      );
+    });
+
+    test('FAVORITE_ITEMS_UPDATE → FavoriteItemsUpdateEvent', () {
+      final event = parser.parse('FAVORITE_ITEMS_UPDATE', {
+        'items': [favoriteJson('5'), favoriteJson('6', kind: 'image')],
+        'version': 79,
+      });
+
+      expect(event, isA<FavoriteItemsUpdateEvent>());
+      final e = event as FavoriteItemsUpdateEvent;
+      expect(e.items.map((item) => item.id), ['5', '6']);
+      expect(e.version, '79');
+    });
+
+    test('FAVORITE_ITEM_DELETE → FavoriteItemDeleteEvent', () {
+      final event = parser.parse('FAVORITE_ITEM_DELETE', {
+        'item_ids': ['5', '6'],
+        'version': '80',
+      });
+
+      expect(event, isA<FavoriteItemDeleteEvent>());
+      final e = event as FavoriteItemDeleteEvent;
+      expect(e.itemIds, ['5', '6']);
+      expect(e.version, '80');
+    });
+
+    test(
+      'FAVORITE_ITEM_DELETE for bookmarks → SavedMessageItemDeleteEvent',
+      () {
+        final event = parser.parse('FAVORITE_ITEM_DELETE', {
+          'kind': 'message',
+          'item_ids': ['9'],
+          'message_ids': ['20'],
+          'resync': false,
+        });
+
+        expect(event, isA<SavedMessageItemDeleteEvent>());
+        final e = event as SavedMessageItemDeleteEvent;
+        expect(e.itemIds, ['9']);
+        expect(e.messageIds, ['20']);
+        expect(e.resync, isFalse);
+      },
+    );
+
+    test('FAVORITES_STATE_UPDATE → FavoritesStateUpdateEvent', () {
+      final event = parser.parse('FAVORITES_STATE_UPDATE', {
+        'version': '81',
+        'mode': 'server',
+        'total': 9000,
+        'ram_limit': 5000,
+        'ready': true,
+        'resync': true,
+      });
+
+      expect(event, isA<FavoritesStateUpdateEvent>());
+      final e = event as FavoritesStateUpdateEvent;
+      expect(e.state.version, '81');
+      expect(e.state.total, 9000);
+      expect(e.resync, isTrue);
+    });
+
+    test('READY keeps the favorites state', () {
+      final event = parser.parse('READY', {
+        'session_id': 'sess-test',
+        'user': <String, Object?>{'id': '42', 'username': 'fav'},
+        'favorites': <String, Object?>{
+          'version': '82',
+          'mode': 'local',
+          'total': 3,
+          'ram_limit': 5000,
+          'ready': true,
+        },
+      });
+
+      expect((event as ReadyEvent).favorites?.version, '82');
     });
   });
 

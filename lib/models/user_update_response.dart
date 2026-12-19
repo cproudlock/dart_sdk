@@ -7,6 +7,7 @@ import 'package:json_annotation/json_annotation.dart';
 import 'account_tier_schema.dart';
 import 'account_verification_need_schema.dart';
 import 'int32_type.dart';
+import 'legacy_mention_reply_preferences.dart';
 import 'mention_reply_preferences.dart';
 import 'profile_field_privacy_flags.dart';
 import 'public_user_flags.dart';
@@ -20,25 +21,34 @@ part 'user_update_response.g.dart';
 @JsonSerializable()
 class UserUpdateResponse {
   const UserUpdateResponse({
-    required this.bannerColor,
+    required this.mfaEnabled,
     required this.username,
     required this.discriminator,
     required this.globalName,
     required this.avatar,
     required this.avatarColor,
+    required this.termsAgreedAt,
+    required this.pendingBulkMessageDeletion,
     required this.flags,
+    required this.unreadGiftInventoryCount,
+    required this.hasUnreadGiftInventory,
     required this.isStaff,
     required this.acls,
     required this.traits,
     required this.email,
+    required this.hasEverPurchased,
     required this.hasVerifiedPhone,
     required this.bio,
     required this.pronouns,
     required this.accentColor,
+    required this.hasDismissedPremiumOnboarding,
+    required this.nsfwAllowed,
     required this.banner,
+    required this.bannerColor,
     required this.id,
-    required this.mfaEnabled,
+    required this.requiredActions,
     required this.verified,
+    required this.lastVoiceActivitySharingChangeAt,
     required this.premiumType,
     required this.premiumSince,
     required this.premiumUntil,
@@ -55,35 +65,29 @@ class UserUpdateResponse {
     required this.premiumPurchaseDisabled,
     required this.premiumEnabledOverride,
     required this.premiumPerksDisabled,
-    required this.hasUnreadGiftInventory,
-    required this.hasEverPurchased,
     required this.privacyAgreedAt,
-    required this.pendingBulkMessageDeletion,
-    required this.termsAgreedAt,
-    required this.hasDismissedPremiumOnboarding,
-    required this.unreadGiftInventoryCount,
-    required this.nsfwAllowed,
-    required this.requiredActions,
-    required this.lastVoiceActivitySharingChangeAt,
     required this.passwordLastChangedAt,
-    this.operatorPassSince,
-    this.operatorPassBadgeCountHidden,
     this.authSessionIdHash,
+    this.operatorPassSince,
     this.operatorPassBadgeHidden,
     this.accountLimited,
     this.authenticatorTypes,
     this.timezonePrivacyFlags,
     this.timezone,
     this.emailBounced,
+    this.mentionReplyFlags,
     this.mentionFlags,
-    this.matureContentUnlocked,
     this.system,
+    this.matureContentUnlocked,
     this.bot,
+    this.operatorPassBadgeCountHidden,
+    this.extensions,
     this.claimed,
     this.accountTier,
     this.verificationNeed,
     this.hasPassword,
     this.dateOfBirthRequired,
+    this.dateOfBirthSkippable,
     this.hasAgeRange,
     this.profileRestricted,
     this.token,
@@ -127,9 +131,13 @@ class UserUpdateResponse {
   @JsonKey(defaultValue: 0)
   final PublicUserFlags flags;
 
-  /// The user's account-wide reply mention preference. Omitted when the user has no preference set (treated as NO_PREFERENCE).
+  /// The user's account-wide reply mention preference masked to & 3 for older clients. Omitted when the user has no preference set (treated as NO_PREFERENCE).
   @JsonKey(includeIfNull: false, name: 'mention_flags')
-  final MentionReplyPreferences? mentionFlags;
+  final LegacyMentionReplyPreferences? mentionFlags;
+
+  /// The user's full account-wide reply mention preference bitfield. Omitted when the user has no preference set (treated as NO_PREFERENCE).
+  @JsonKey(includeIfNull: false, name: 'mention_reply_flags')
+  final MentionReplyPreferences? mentionReplyFlags;
 
   /// Whether the user has staff permissions
   @JsonKey(name: 'is_staff', defaultValue: false)
@@ -221,7 +229,7 @@ class UserUpdateResponse {
   @JsonKey(includeIfNull: true, name: 'premium_lifetime_sequence')
   final Int32Type? premiumLifetimeSequence;
 
-  /// ISO8601 timestamp at which grace access ends after premium_until passes: after a failed renewal payment (7 days from the renewal for monthly plans, 14 for yearly), after a subscription ends (3 days), or during an App Store or Google Play grace period. Perks stay active and the original premium_since is kept on resubscribe until this timestamp passes. Null when no grace is recorded, in which case access lasts 3 days after premium_until.
+  /// ISO8601 timestamp at which grace access ends after premium_until passes: after a failed renewal payment (7 days from the renewal for monthly plans, 14 for yearly), after a subscription ends (3 days), or during an app store grace period. Perks stay active and the original premium_since is kept on resubscribe until this timestamp passes. Null when no grace is recorded, in which case access lasts 3 days after premium_until.
   @JsonKey(includeIfNull: true, name: 'premium_grace_ends_at')
   final String? premiumGraceEndsAt;
 
@@ -314,7 +322,7 @@ class UserUpdateResponse {
   final UserUpdateResponsePendingBulkMessageDeletion?
   pendingBulkMessageDeletion;
 
-  /// Whether mature content is unlocked for the account in regions where a date of birth typed in is not enough for mature content. It is true when the account unlocked mature content in the iOS or Android app, when staff set it, or when the account already had mature content unlocked before. The app unlock never applies on a self-hosted instance
+  /// Whether media in 18+ channels shows without blur for the account in regions where it is blurred by default. It is true when the iOS or Android app confirmed the account's age, when staff set it, or when the account already had it before. The app confirmation never applies on a self-hosted instance
   @JsonKey(includeIfNull: false, name: 'mature_content_unlocked')
   final bool? matureContentUnlocked;
 
@@ -325,6 +333,8 @@ class UserUpdateResponse {
   /// ISO8601 timestamp of when the user was last shown the current privacy policy. People are informed of it, they do not agree to it
   @JsonKey(includeIfNull: true, name: 'privacy_agreed_at')
   final String? privacyAgreedAt;
+  @JsonKey(includeIfNull: false)
+  final Map<String, Map<String, dynamic>>? extensions;
 
   /// Whether the account can be signed in to again from another device: an email on instances that sign in with an email, a password otherwise
   @JsonKey(includeIfNull: false)
@@ -346,7 +356,11 @@ class UserUpdateResponse {
   @JsonKey(includeIfNull: false, name: 'date_of_birth_required')
   final bool? dateOfBirthRequired;
 
-  /// Whether the account unlocked mature content in the iOS or Android app, where the Apple or Google account confirmed that the person is an adult. What the account shared is not included
+  /// Whether clients ask for the date of birth with an option to skip it. An account that skips is treated as an adult and is not asked again
+  @JsonKey(includeIfNull: false, name: 'date_of_birth_skippable')
+  final bool? dateOfBirthSkippable;
+
+  /// Whether the iOS or Android app confirmed through the Apple or Google account that the person is an adult. What the account shared is not included
   @JsonKey(includeIfNull: false, name: 'has_age_range')
   final bool? hasAgeRange;
 

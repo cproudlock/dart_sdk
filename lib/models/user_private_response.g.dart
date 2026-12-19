@@ -13,7 +13,7 @@ UserPrivateResponse _$UserPrivateResponseFromJson(
   json,
   ($checkedConvert) {
     final val = UserPrivateResponse(
-      banner: $checkedConvert('banner', (v) => v as String?),
+      bannerColor: $checkedConvert('banner_color', (v) => (v as num?)?.toInt()),
       username: $checkedConvert('username', (v) => v as String? ?? ''),
       discriminator: $checkedConvert(
         'discriminator',
@@ -22,20 +22,7 @@ UserPrivateResponse _$UserPrivateResponseFromJson(
       globalName: $checkedConvert('global_name', (v) => v as String?),
       avatar: $checkedConvert('avatar', (v) => v as String?),
       avatarColor: $checkedConvert('avatar_color', (v) => (v as num?)?.toInt()),
-      privacyAgreedAt: $checkedConvert(
-        'privacy_agreed_at',
-        (v) => v as String?,
-      ),
-      termsAgreedAt: $checkedConvert('terms_agreed_at', (v) => v as String?),
       flags: $checkedConvert('flags', (v) => (v as num?)?.toInt() ?? 0),
-      pendingBulkMessageDeletion: $checkedConvert(
-        'pending_bulk_message_deletion',
-        (v) => v == null
-            ? null
-            : UserPrivateResponsePendingBulkMessageDeletion.fromJson(
-                v as Map<String, dynamic>,
-              ),
-      ),
       isStaff: $checkedConvert('is_staff', (v) => v as bool? ?? false),
       acls: $checkedConvert(
         'acls',
@@ -46,10 +33,6 @@ UserPrivateResponse _$UserPrivateResponseFromJson(
         (v) => (v as List<dynamic>?)?.map((e) => e as String).toList() ?? [],
       ),
       email: $checkedConvert('email', (v) => v as String?),
-      hasUnreadGiftInventory: $checkedConvert(
-        'has_unread_gift_inventory',
-        (v) => v as bool? ?? false,
-      ),
       hasVerifiedPhone: $checkedConvert(
         'has_verified_phone',
         (v) => v as bool? ?? false,
@@ -57,23 +40,10 @@ UserPrivateResponse _$UserPrivateResponseFromJson(
       bio: $checkedConvert('bio', (v) => v as String?),
       pronouns: $checkedConvert('pronouns', (v) => v as String?),
       accentColor: $checkedConvert('accent_color', (v) => (v as num?)?.toInt()),
-      hasEverPurchased: $checkedConvert(
-        'has_ever_purchased',
-        (v) => v as bool? ?? false,
-      ),
-      hasDismissedPremiumOnboarding: $checkedConvert(
-        'has_dismissed_premium_onboarding',
-        (v) => v as bool? ?? false,
-      ),
+      banner: $checkedConvert('banner', (v) => v as String?),
       id: $checkedConvert('id', (v) => v as SnowflakeStringType? ?? ''),
-      bannerColor: $checkedConvert('banner_color', (v) => (v as num?)?.toInt()),
       mfaEnabled: $checkedConvert('mfa_enabled', (v) => v as bool? ?? false),
-      nsfwAllowed: $checkedConvert('nsfw_allowed', (v) => v as bool? ?? false),
       verified: $checkedConvert('verified', (v) => v as bool? ?? false),
-      requiredActions: $checkedConvert(
-        'required_actions',
-        (v) => (v as List<dynamic>?)?.map((e) => e as String).toList() ?? [],
-      ),
       premiumType: $checkedConvert(
         'premium_type',
         (v) => v == null ? null : UserPremiumTypes.fromJson((v as num).toInt()),
@@ -132,28 +102,62 @@ UserPrivateResponse _$UserPrivateResponseFromJson(
         'premium_perks_disabled',
         (v) => v as bool? ?? false,
       ),
-      lastVoiceActivitySharingChangeAt: $checkedConvert(
-        'last_voice_activity_sharing_change_at',
-        (v) => v as String?,
+      pendingBulkMessageDeletion: $checkedConvert(
+        'pending_bulk_message_deletion',
+        (v) => v == null
+            ? null
+            : UserPrivateResponsePendingBulkMessageDeletion.fromJson(
+                v as Map<String, dynamic>,
+              ),
+      ),
+      requiredActions: $checkedConvert(
+        'required_actions',
+        (v) => (v as List<dynamic>?)?.map((e) => e as String).toList() ?? [],
       ),
       unreadGiftInventoryCount: $checkedConvert(
         'unread_gift_inventory_count',
         (v) => (v as num?)?.toInt() ?? 0,
       ),
+      hasEverPurchased: $checkedConvert(
+        'has_ever_purchased',
+        (v) => v as bool? ?? false,
+      ),
+      hasDismissedPremiumOnboarding: $checkedConvert(
+        'has_dismissed_premium_onboarding',
+        (v) => v as bool? ?? false,
+      ),
+      hasUnreadGiftInventory: $checkedConvert(
+        'has_unread_gift_inventory',
+        (v) => v as bool? ?? false,
+      ),
+      termsAgreedAt: $checkedConvert('terms_agreed_at', (v) => v as String?),
+      privacyAgreedAt: $checkedConvert(
+        'privacy_agreed_at',
+        (v) => v as String?,
+      ),
+      nsfwAllowed: $checkedConvert('nsfw_allowed', (v) => v as bool? ?? false),
+      lastVoiceActivitySharingChangeAt: $checkedConvert(
+        'last_voice_activity_sharing_change_at',
+        (v) => v as String?,
+      ),
       passwordLastChangedAt: $checkedConvert(
         'password_last_changed_at',
         (v) => v as String?,
+      ),
+      operatorPassBadgeCountHidden: $checkedConvert(
+        'operator_pass_badge_count_hidden',
+        (v) => v as bool?,
       ),
       operatorPassSince: $checkedConvert(
         'operator_pass_since',
         (v) => v as String?,
       ),
-      operatorPassBadgeTimestampHidden: $checkedConvert(
-        'operator_pass_badge_timestamp_hidden',
-        (v) => v as bool?,
-      ),
       profileRestricted: $checkedConvert(
         'profile_restricted',
+        (v) => v as bool?,
+      ),
+      operatorPassBadgeHidden: $checkedConvert(
+        'operator_pass_badge_hidden',
         (v) => v as bool?,
       ),
       accountLimited: $checkedConvert('account_limited', (v) => v as bool?),
@@ -169,15 +173,17 @@ UserPrivateResponse _$UserPrivateResponseFromJson(
       ),
       timezone: $checkedConvert('timezone', (v) => v as String?),
       emailBounced: $checkedConvert('email_bounced', (v) => v as bool?),
-      operatorPassBadgeHidden: $checkedConvert(
-        'operator_pass_badge_hidden',
-        (v) => v as bool?,
+      mentionReplyFlags: $checkedConvert(
+        'mention_reply_flags',
+        (v) => v == null
+            ? null
+            : MentionReplyPreferences.fromJson((v as num).toInt()),
       ),
       mentionFlags: $checkedConvert(
         'mention_flags',
         (v) => v == null
             ? null
-            : MentionReplyPreferences.fromJson((v as num).toInt()),
+            : LegacyMentionReplyPreferences.fromJson((v as num).toInt()),
       ),
       matureContentUnlocked: $checkedConvert(
         'mature_content_unlocked',
@@ -185,6 +191,12 @@ UserPrivateResponse _$UserPrivateResponseFromJson(
       ),
       system: $checkedConvert('system', (v) => v as bool?),
       bot: $checkedConvert('bot', (v) => v as bool?),
+      extensions: $checkedConvert(
+        'extensions',
+        (v) => (v as Map<String, dynamic>?)?.map(
+          (k, e) => MapEntry(k, e as Map<String, dynamic>),
+        ),
+      ),
       claimed: $checkedConvert('claimed', (v) => v as bool?),
       accountTier: $checkedConvert(
         'account_tier',
@@ -201,30 +213,26 @@ UserPrivateResponse _$UserPrivateResponseFromJson(
         'date_of_birth_required',
         (v) => v as bool?,
       ),
+      dateOfBirthSkippable: $checkedConvert(
+        'date_of_birth_skippable',
+        (v) => v as bool?,
+      ),
       hasAgeRange: $checkedConvert('has_age_range', (v) => v as bool?),
-      operatorPassBadgeCountHidden: $checkedConvert(
-        'operator_pass_badge_count_hidden',
+      operatorPassBadgeTimestampHidden: $checkedConvert(
+        'operator_pass_badge_timestamp_hidden',
         (v) => v as bool?,
       ),
     );
     return val;
   },
   fieldKeyMap: const {
+    'bannerColor': 'banner_color',
     'globalName': 'global_name',
     'avatarColor': 'avatar_color',
-    'privacyAgreedAt': 'privacy_agreed_at',
-    'termsAgreedAt': 'terms_agreed_at',
-    'pendingBulkMessageDeletion': 'pending_bulk_message_deletion',
     'isStaff': 'is_staff',
-    'hasUnreadGiftInventory': 'has_unread_gift_inventory',
     'hasVerifiedPhone': 'has_verified_phone',
     'accentColor': 'accent_color',
-    'hasEverPurchased': 'has_ever_purchased',
-    'hasDismissedPremiumOnboarding': 'has_dismissed_premium_onboarding',
-    'bannerColor': 'banner_color',
     'mfaEnabled': 'mfa_enabled',
-    'nsfwAllowed': 'nsfw_allowed',
-    'requiredActions': 'required_actions',
     'premiumType': 'premium_type',
     'premiumSince': 'premium_since',
     'premiumUntil': 'premium_until',
@@ -241,25 +249,35 @@ UserPrivateResponse _$UserPrivateResponseFromJson(
     'premiumPurchaseDisabled': 'premium_purchase_disabled',
     'premiumEnabledOverride': 'premium_enabled_override',
     'premiumPerksDisabled': 'premium_perks_disabled',
-    'lastVoiceActivitySharingChangeAt': 'last_voice_activity_sharing_change_at',
+    'pendingBulkMessageDeletion': 'pending_bulk_message_deletion',
+    'requiredActions': 'required_actions',
     'unreadGiftInventoryCount': 'unread_gift_inventory_count',
+    'hasEverPurchased': 'has_ever_purchased',
+    'hasDismissedPremiumOnboarding': 'has_dismissed_premium_onboarding',
+    'hasUnreadGiftInventory': 'has_unread_gift_inventory',
+    'termsAgreedAt': 'terms_agreed_at',
+    'privacyAgreedAt': 'privacy_agreed_at',
+    'nsfwAllowed': 'nsfw_allowed',
+    'lastVoiceActivitySharingChangeAt': 'last_voice_activity_sharing_change_at',
     'passwordLastChangedAt': 'password_last_changed_at',
+    'operatorPassBadgeCountHidden': 'operator_pass_badge_count_hidden',
     'operatorPassSince': 'operator_pass_since',
-    'operatorPassBadgeTimestampHidden': 'operator_pass_badge_timestamp_hidden',
     'profileRestricted': 'profile_restricted',
+    'operatorPassBadgeHidden': 'operator_pass_badge_hidden',
     'accountLimited': 'account_limited',
     'authenticatorTypes': 'authenticator_types',
     'timezonePrivacyFlags': 'timezone_privacy_flags',
     'emailBounced': 'email_bounced',
-    'operatorPassBadgeHidden': 'operator_pass_badge_hidden',
+    'mentionReplyFlags': 'mention_reply_flags',
     'mentionFlags': 'mention_flags',
     'matureContentUnlocked': 'mature_content_unlocked',
     'accountTier': 'account_tier',
     'verificationNeed': 'verification_need',
     'hasPassword': 'has_password',
     'dateOfBirthRequired': 'date_of_birth_required',
+    'dateOfBirthSkippable': 'date_of_birth_skippable',
     'hasAgeRange': 'has_age_range',
-    'operatorPassBadgeCountHidden': 'operator_pass_badge_count_hidden',
+    'operatorPassBadgeTimestampHidden': 'operator_pass_badge_timestamp_hidden',
   },
 );
 
@@ -276,6 +294,7 @@ Map<String, dynamic> _$UserPrivateResponseToJson(
   'system': ?instance.system,
   'flags': instance.flags,
   'mention_flags': ?instance.mentionFlags,
+  'mention_reply_flags': ?instance.mentionReplyFlags,
   'is_staff': instance.isStaff,
   'acls': instance.acls,
   'traits': instance.traits,
@@ -327,11 +346,13 @@ Map<String, dynamic> _$UserPrivateResponseToJson(
   'mature_content_unlocked': ?instance.matureContentUnlocked,
   'terms_agreed_at': instance.termsAgreedAt,
   'privacy_agreed_at': instance.privacyAgreedAt,
+  'extensions': ?instance.extensions,
   'claimed': ?instance.claimed,
   'account_tier': ?instance.accountTier,
   'verification_need': ?instance.verificationNeed,
   'has_password': ?instance.hasPassword,
   'date_of_birth_required': ?instance.dateOfBirthRequired,
+  'date_of_birth_skippable': ?instance.dateOfBirthSkippable,
   'has_age_range': ?instance.hasAgeRange,
   'profile_restricted': ?instance.profileRestricted,
 };

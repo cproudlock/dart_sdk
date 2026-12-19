@@ -92,6 +92,12 @@ _$MessageResponseSchemaReferencedMessageFromJson(
             )
             .toList(),
       ),
+      poll: $checkedConvert(
+        'poll',
+        (v) => v == null
+            ? null
+            : MessagePollResponse.fromJson(v as Map<String, dynamic>),
+      ),
       attachments: $checkedConvert(
         'attachments',
         (v) => (v as List<dynamic>?)
@@ -150,6 +156,7 @@ _$MessageResponseSchemaReferencedMessageFromJson(
             ? null
             : ThreadChannelResponse.fromJson(v as Map<String, dynamic>),
       ),
+      saved: $checkedConvert('saved', (v) => v as bool?),
     );
     return val;
   },
@@ -185,6 +192,7 @@ Map<String, dynamic> _$MessageResponseSchemaReferencedMessageToJson(
   'mention_channels': ?instance.mentionChannels,
   'users': ?instance.users,
   'embeds': ?instance.embeds,
+  'poll': ?instance.poll,
   'attachments': ?instance.attachments,
   'stickers': ?instance.stickers,
   'reactions': ?instance.reactions,
@@ -193,4 +201,5 @@ Map<String, dynamic> _$MessageResponseSchemaReferencedMessageToJson(
   'nonce': ?instance.nonce,
   'call': ?instance.call,
   'thread': ?instance.thread,
+  'saved': ?instance.saved,
 };

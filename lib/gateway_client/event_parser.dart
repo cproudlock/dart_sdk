@@ -1,5 +1,8 @@
 import 'package:fluxer_dart/models/channel_response.dart';
 import 'package:fluxer_dart/models/channel_type.dart';
+import 'package:fluxer_dart/models/favorite_item_response.dart';
+import 'package:fluxer_dart/models/favorites_state_response.dart';
+import 'package:fluxer_dart/models/guild_audit_log_entry_response.dart';
 import 'package:fluxer_dart/models/guild_emoji_response.dart';
 import 'package:fluxer_dart/models/guild_member_response.dart';
 import 'package:fluxer_dart/models/guild_role_response.dart';
@@ -7,6 +10,7 @@ import 'package:fluxer_dart/models/guild_sticker_response.dart';
 import 'package:fluxer_dart/models/message_response_schema.dart';
 import 'package:fluxer_dart/models/operator_pass_passes_response.dart';
 import 'package:fluxer_dart/models/relationship_response.dart';
+import 'package:fluxer_dart/models/saved_message_item_response.dart';
 import 'package:fluxer_dart/models/thread_member_response.dart';
 import 'package:fluxer_dart/models/user_partial_response.dart';
 import 'package:fluxer_dart/models/user_private_response.dart';
@@ -171,6 +175,42 @@ class EventParser {
               .cast<Map<String, dynamic>>(),
           guildId: data['guild_id'] as String?,
         ),
+        'MESSAGE_POLL_VOTE_ADD' => MessagePollVoteAddEvent(
+          channelId: data['channel_id'] as String,
+          messageId: data['message_id'] as String,
+          vote: GatewayPollVote.fromJson(data),
+          guildId: data['guild_id'] as String?,
+        ),
+        'MESSAGE_POLL_VOTE_REMOVE' => MessagePollVoteRemoveEvent(
+          channelId: data['channel_id'] as String,
+          messageId: data['message_id'] as String,
+          vote: GatewayPollVote.fromJson(data),
+          guildId: data['guild_id'] as String?,
+        ),
+        'MESSAGE_POLL_VOTE_ADD_MANY' => MessagePollVoteAddManyEvent(
+          channelId: data['channel_id'] as String,
+          messageId: data['message_id'] as String,
+          votes: (data['votes'] as List<dynamic>)
+              .map((e) => GatewayPollVote.fromJson(e as Map<String, dynamic>))
+              .toList(),
+          guildId: data['guild_id'] as String?,
+        ),
+        'MESSAGE_POLL_VOTE_REMOVE_MANY' => MessagePollVoteRemoveManyEvent(
+          channelId: data['channel_id'] as String,
+          messageId: data['message_id'] as String,
+          votes: (data['votes'] as List<dynamic>)
+              .map((e) => GatewayPollVote.fromJson(e as Map<String, dynamic>))
+              .toList(),
+          guildId: data['guild_id'] as String?,
+        ),
+        'MESSAGE_POLL_OWN_VOTES_UPDATE' => MessagePollOwnVotesUpdateEvent(
+          channelId: data['channel_id'] as String,
+          messageId: data['message_id'] as String,
+          answerIds: (data['answer_ids'] as List<dynamic>)
+              .map((e) => (e as num).toInt())
+              .toList(),
+          guildId: data['guild_id'] as String?,
+        ),
 
         'CHANNEL_UPDATE_BULK' => ChannelUpdateBulkEvent(
           channels: (data['channels'] as List<dynamic>)
@@ -285,6 +325,21 @@ class EventParser {
         'GUILD_BAN_ADD' => GuildBanAddEvent(
           guildId: data['guild_id'] as String,
           userId: (data['user'] as Map)['id'] as String,
+        ),
+        'GUILD_AUDIT_LOG_ENTRY_CREATE' => GuildAuditLogEntryCreateEvent(
+          guildId: data['guild_id'] as String,
+          entry: GuildAuditLogEntryResponse.fromJson(
+            data.cast<String, Object?>(),
+          ),
+        ),
+        'RATE_LIMITED' => RateLimitedEvent(
+          opcode: (data['opcode'] as num).toInt(),
+          retryAfter: Duration(
+            microseconds: ((data['retry_after'] as num) * 1000000).round(),
+          ),
+          meta:
+              (data['meta'] as Map?)?.cast<String, Object?>() ??
+              const <String, Object?>{},
         ),
         'GUILD_BAN_REMOVE' => GuildBanRemoveEvent(
           guildId: data['guild_id'] as String,
@@ -446,6 +501,23 @@ class EventParser {
         'FAVORITE_MEME_DELETE' => FavoriteMemeDeleteEvent(
           id: _snowflakeId(data['id'] ?? data['meme_id']) ?? '',
         ),
+        'FAVORITE_ITEM_CREATE' => _parseFavoriteItemCreate(data),
+        'FAVORITE_ITEM_UPDATE' => _parseFavoriteItemUpdate(data),
+        'FAVORITE_ITEMS_UPDATE' => FavoriteItemsUpdateEvent(
+          items: <FavoriteItemResponse>[
+            for (final Object? item in data['items'] as List<dynamic>)
+              if (!_isSavedMessageItem(item))
+                FavoriteItemResponse.fromJson(
+                  (item! as Map).cast<String, Object?>(),
+                ),
+          ],
+          version: _snowflakeId(data['version']),
+        ),
+        'FAVORITE_ITEM_DELETE' => _parseFavoriteItemDelete(data),
+        'FAVORITES_STATE_UPDATE' => FavoritesStateUpdateEvent(
+          state: FavoritesStateResponse.fromJson(data),
+          resync: data['resync'] == true,
+        ),
 
         _ => UnknownGatewayEvent(eventType: eventType, data: data),
       };
@@ -516,6 +588,58 @@ class EventParser {
       }
     }
     return members;
+  }
+
+  static bool _isSavedMessageItem(Object? item) =>
+      item is Map && item['kind'] == 'message';
+
+  static List<String> _snowflakeIds(Object? value) => <String>[
+    if (value is List)
+      for (final Object? id in value)
+        if (_snowflakeId(id) case final String parsed) parsed,
+  ];
+
+  GatewayEvent _parseFavoriteItemCreate(Map<String, dynamic> data) {
+    final Map<String, Object?> item = (data['item'] as Map)
+        .cast<String, Object?>();
+    if (_isSavedMessageItem(item)) {
+      return SavedMessageItemCreateEvent(
+        item: SavedMessageItemResponse.fromJson(item),
+      );
+    }
+    return FavoriteItemCreateEvent(
+      item: FavoriteItemResponse.fromJson(item),
+      version: _snowflakeId(data['version']),
+      nonce: data['nonce'] as String?,
+    );
+  }
+
+  GatewayEvent _parseFavoriteItemUpdate(Map<String, dynamic> data) {
+    final Map<String, Object?> item = (data['item'] as Map)
+        .cast<String, Object?>();
+    if (_isSavedMessageItem(item)) {
+      return SavedMessageItemUpdateEvent(
+        item: SavedMessageItemResponse.fromJson(item),
+      );
+    }
+    return FavoriteItemUpdateEvent(
+      item: FavoriteItemResponse.fromJson(item),
+      version: _snowflakeId(data['version']),
+    );
+  }
+
+  GatewayEvent _parseFavoriteItemDelete(Map<String, dynamic> data) {
+    if (data['kind'] == 'message') {
+      return SavedMessageItemDeleteEvent(
+        itemIds: _snowflakeIds(data['item_ids']),
+        messageIds: _snowflakeIds(data['message_ids']),
+        resync: data['resync'] == true,
+      );
+    }
+    return FavoriteItemDeleteEvent(
+      itemIds: _snowflakeIds(data['item_ids']),
+      version: _snowflakeId(data['version']),
+    );
   }
 
   ReadyEvent _parseReady(Map<String, dynamic> data) {
@@ -658,6 +782,11 @@ class EventParser {
       },
       droppedItems: drops.count,
       stageChannels: data['stage_channels'] == true,
+      favorites: switch (data['favorites']) {
+        final Map<dynamic, dynamic> favorites =>
+          FavoritesStateResponse.fromJson(favorites.cast<String, Object?>()),
+        _ => null,
+      },
     );
   }
 

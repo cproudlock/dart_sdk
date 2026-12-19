@@ -23,9 +23,11 @@ class _ChannelsApi implements ChannelsApi {
   @override
   Future<BulkMessageFetchResponse> bulkListChannelMessages({
     required BulkMessageFetchRequest body,
+    String? withSaved,
   }) async {
     final _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{r'with_saved': withSaved};
+    queryParameters.removeWhere((k, v) => v == null);
     final _headers = <String, dynamic>{};
     final _data = <String, dynamic>{};
     _data.addAll(body.toJson());
@@ -413,6 +415,7 @@ class _ChannelsApi implements ChannelsApi {
     String? before,
     String? after,
     String? around,
+    String? withSaved,
     String? limit = '50',
   }) async {
     final _extra = <String, dynamic>{};
@@ -420,6 +423,7 @@ class _ChannelsApi implements ChannelsApi {
       r'before': before,
       r'after': after,
       r'around': around,
+      r'with_saved': withSaved,
       r'limit': limit,
     };
     queryParameters.removeWhere((k, v) => v == null);
@@ -457,11 +461,13 @@ class _ChannelsApi implements ChannelsApi {
     int? flags = 0,
     String? content,
     List<RichEmbedRequest>? embeds,
+    PollCreateRequest? poll,
     List<Object0>? attachments,
     MessageReferenceRequest? messageReference,
     AllowedMentionsRequest? allowedMentions,
     String? nonce,
     String? favoriteMemeId,
+    String? favoriteItemId,
     List<String>? stickerIds,
     bool? tts,
   }) async {
@@ -477,6 +483,7 @@ class _ChannelsApi implements ChannelsApi {
       _data.fields.add(MapEntry('content', content));
     }
     _data.fields.add(MapEntry('embeds', jsonEncode(embeds)));
+    _data.fields.add(MapEntry('poll', jsonEncode(poll ?? <String, dynamic>{})));
     _data.fields.add(MapEntry('attachments', jsonEncode(attachments)));
     _data.fields.add(
       MapEntry(
@@ -495,6 +502,9 @@ class _ChannelsApi implements ChannelsApi {
     }
     if (favoriteMemeId != null) {
       _data.fields.add(MapEntry('favorite_meme_id', favoriteMemeId));
+    }
+    if (favoriteItemId != null) {
+      _data.fields.add(MapEntry('favorite_item_id', favoriteItemId));
     }
     stickerIds?.forEach((i) {
       _data.fields.add(MapEntry('sticker_ids', i));
@@ -599,11 +609,13 @@ class _ChannelsApi implements ChannelsApi {
     required String channelId,
     int? limit,
     String? before,
+    String? withSaved,
   }) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{
       r'limit': limit,
       r'before': before,
+      r'with_saved': withSaved,
     };
     queryParameters.removeWhere((k, v) => v == null);
     final _headers = <String, dynamic>{};
@@ -662,9 +674,11 @@ class _ChannelsApi implements ChannelsApi {
   Future<MessageResponseSchema> getMessage({
     required String channelId,
     required String messageId,
+    String? withSaved,
   }) async {
     final _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{r'with_saved': withSaved};
+    queryParameters.removeWhere((k, v) => v == null);
     final _headers = <String, dynamic>{};
     const Map<String, dynamic>? _data = null;
     final _options = _setStreamType<MessageResponseSchema>(
@@ -1213,12 +1227,104 @@ class _ChannelsApi implements ChannelsApi {
   }
 
   @override
-  Future<ThreadPostDataResponse> getChannelPostData({
+  Future<void> setPollVotes({
     required String channelId,
-    required ThreadPostDataRequest body,
+    required String messageId,
+    required PollVoteRequest body,
+    String? sessionId,
+  }) async {
+    final _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{r'session_id': sessionId};
+    queryParameters.removeWhere((k, v) => v == null);
+    final _headers = <String, dynamic>{};
+    final _data = <String, dynamic>{};
+    _data.addAll(body.toJson());
+    final _options = _setStreamType<void>(
+      Options(method: 'PUT', headers: _headers, extra: _extra)
+          .compose(
+            _dio.options,
+            '/channels/${channelId}/polls/${messageId}/answers/@me',
+            queryParameters: queryParameters,
+            data: _data,
+          )
+          .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
+    );
+    await _dio.fetch<void>(_options);
+  }
+
+  @override
+  Future<PollAnswerVotersResponse> listPollAnswerVoters({
+    required String channelId,
+    required String messageId,
+    required int answerId,
+    int? limit,
+    String? after,
+  }) async {
+    final _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{r'limit': limit, r'after': after};
+    queryParameters.removeWhere((k, v) => v == null);
+    final _headers = <String, dynamic>{};
+    const Map<String, dynamic>? _data = null;
+    final _options = _setStreamType<PollAnswerVotersResponse>(
+      Options(method: 'GET', headers: _headers, extra: _extra)
+          .compose(
+            _dio.options,
+            '/channels/${channelId}/polls/${messageId}/answers/${answerId}',
+            queryParameters: queryParameters,
+            data: _data,
+          )
+          .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
+    );
+    final _result = await _dio.fetch<Map<String, Object?>>(_options);
+    late PollAnswerVotersResponse _value;
+    try {
+      _value = PollAnswerVotersResponse.fromJson(_result.data!);
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options, response: _result);
+      rethrow;
+    }
+    return _value;
+  }
+
+  @override
+  Future<MessageResponseSchema> endPoll({
+    required String channelId,
+    required String messageId,
   }) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    const Map<String, dynamic>? _data = null;
+    final _options = _setStreamType<MessageResponseSchema>(
+      Options(method: 'POST', headers: _headers, extra: _extra)
+          .compose(
+            _dio.options,
+            '/channels/${channelId}/polls/${messageId}/expire',
+            queryParameters: queryParameters,
+            data: _data,
+          )
+          .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
+    );
+    final _result = await _dio.fetch<Map<String, Object?>>(_options);
+    late MessageResponseSchema _value;
+    try {
+      _value = MessageResponseSchema.fromJson(_result.data!);
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options, response: _result);
+      rethrow;
+    }
+    return _value;
+  }
+
+  @override
+  Future<ThreadPostDataResponse> getChannelPostData({
+    required String channelId,
+    required ThreadPostDataRequest body,
+    String? withSaved,
+  }) async {
+    final _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{r'with_saved': withSaved};
+    queryParameters.removeWhere((k, v) => v == null);
     final _headers = <String, dynamic>{};
     final _data = <String, dynamic>{};
     _data.addAll(body.toJson());
@@ -1766,6 +1872,7 @@ class _ChannelsApi implements ChannelsApi {
     String? archived,
     String? maxId,
     String? minId,
+    String? withSaved,
   }) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{
@@ -1780,6 +1887,7 @@ class _ChannelsApi implements ChannelsApi {
       r'archived': archived,
       r'max_id': maxId,
       r'min_id': minId,
+      r'with_saved': withSaved,
     };
     queryParameters.removeWhere((k, v) => v == null);
     final _headers = <String, dynamic>{};

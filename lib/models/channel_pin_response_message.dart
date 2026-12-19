@@ -10,6 +10,7 @@ import 'message_type.dart';
 import 'message_flags.dart';
 import 'message_channel_mention_response.dart';
 import 'message_embed_response.dart';
+import 'message_poll_response.dart';
 import 'message_attachment_response.dart';
 import 'message_sticker_response.dart';
 import 'channel_pin_response_message_message_reference.dart';
@@ -39,6 +40,7 @@ class ChannelPinResponseMessage {
     this.mentionChannels,
     this.users,
     this.embeds,
+    this.poll,
     this.attachments,
     this.stickers,
     this.messageReference,
@@ -46,6 +48,7 @@ class ChannelPinResponseMessage {
     this.nonce,
     this.call,
     this.thread,
+    this.saved,
   });
 
   factory ChannelPinResponseMessage.fromJson(Map<String, Object?> json) =>
@@ -117,6 +120,10 @@ class ChannelPinResponseMessage {
   @JsonKey(includeIfNull: false)
   final List<MessageEmbedResponse>? embeds;
 
+  /// The poll attached to the message
+  @JsonKey(includeIfNull: false)
+  final MessagePollResponse? poll;
+
   /// The files attached to the message
   @JsonKey(includeIfNull: false)
   final List<MessageAttachmentResponse>? attachments;
@@ -144,6 +151,10 @@ class ChannelPinResponseMessage {
   /// The thread started from this message, when the viewer can see threads
   @JsonKey(includeIfNull: false)
   final ThreadChannelResponse? thread;
+
+  /// Whether the current user has saved this message. Present only when the request asked for it with with_saved and the saved state could be read
+  @JsonKey(includeIfNull: false)
+  final bool? saved;
 
   Map<String, Object?> toJson() => _$ChannelPinResponseMessageToJson(this);
 }

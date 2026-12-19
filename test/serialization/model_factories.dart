@@ -16,6 +16,21 @@ tolerantModelFactories = <String, Object Function(Map<String, Object?>)>{
   'AllowedMentionsRequest': AllowedMentionsRequest.fromJson,
   'AlreadyScheduledSwitchToListPriceResponse':
       AlreadyScheduledSwitchToListPriceResponse.fromJson,
+  'AnyFavoriteItemListResponse': AnyFavoriteItemListResponse.fromJson,
+  'AnyFavoriteItemListResponseFavoriteItemListResponse':
+      AnyFavoriteItemListResponseFavoriteItemListResponse.fromJson,
+  'AnyFavoriteItemListResponseSavedMessageItemListResponse':
+      AnyFavoriteItemListResponseSavedMessageItemListResponse.fromJson,
+  'AnyFavoriteItemResponse': AnyFavoriteItemResponse.fromJson,
+  'AnyFavoriteItemResponseFavoriteItemResponse':
+      AnyFavoriteItemResponseFavoriteItemResponse.fromJson,
+  'AnyFavoriteItemResponseSavedMessageItemResponse':
+      AnyFavoriteItemResponseSavedMessageItemResponse.fromJson,
+  'AnyFavoritesSearchResponse': AnyFavoritesSearchResponse.fromJson,
+  'AnyFavoritesSearchResponseFavoritesSearchResponse':
+      AnyFavoritesSearchResponseFavoritesSearchResponse.fromJson,
+  'AnyFavoritesSearchResponseSavedMessageSearchResponse':
+      AnyFavoritesSearchResponseSavedMessageSearchResponse.fromJson,
   'AppAttestChallengeRequest': AppAttestChallengeRequest.fromJson,
   'AppAttestChallengeResponse': AppAttestChallengeResponse.fromJson,
   'AppAttestKeyRegisterRequest': AppAttestKeyRegisterRequest.fromJson,
@@ -66,6 +81,7 @@ tolerantModelFactories = <String, Object Function(Map<String, Object?>)>{
   'BulkMessageFetchRequestRequests': BulkMessageFetchRequestRequests.fromJson,
   'BulkMessageFetchResponse': BulkMessageFetchResponse.fromJson,
   'BulkMessageFetchResponseChannels': BulkMessageFetchResponseChannels.fromJson,
+  'BulkUnfavoriteRequest': BulkUnfavoriteRequest.fromJson,
   'CallEligibilityResponse': CallEligibilityResponse.fromJson,
   'CallRingBodySchema': CallRingBodySchema.fromJson,
   'CallUpdateBodySchema': CallUpdateBodySchema.fromJson,
@@ -199,6 +215,9 @@ tolerantModelFactories = <String, Object Function(Map<String, Object?>)>{
   'DomainMigrationAssignmentResponse':
       DomainMigrationAssignmentResponse.fromJson,
   'DomainMigrationDiscoveryResponse': DomainMigrationDiscoveryResponse.fromJson,
+  'DomainMigrationDiscoveryResponseMovedWebOrigins':
+      DomainMigrationDiscoveryResponseMovedWebOrigins.fromJson,
+  'DonationCancelRequest': DonationCancelRequest.fromJson,
   'DonationCheckoutRequest': DonationCheckoutRequest.fromJson,
   'DonationCheckoutResponse': DonationCheckoutResponse.fromJson,
   'DonationRequestLinkRequest': DonationRequestLinkRequest.fromJson,
@@ -257,7 +276,26 @@ tolerantModelFactories = <String, Object Function(Map<String, Object?>)>{
   'ExperimentAssignmentsResponse': ExperimentAssignmentsResponse.fromJson,
   'ExperimentAssignmentsResponseAssignments':
       ExperimentAssignmentsResponseAssignments.fromJson,
+  'FavoriteItemListResponse': FavoriteItemListResponse.fromJson,
+  'FavoriteItemRequest': FavoriteItemRequest.fromJson,
+  'FavoriteItemRequestPreview': FavoriteItemRequestPreview.fromJson,
+  'FavoriteItemRequestSourceSource': FavoriteItemRequestSourceSource.fromJson,
+  'FavoriteItemRequestSourceSourceVariant1':
+      FavoriteItemRequestSourceSourceVariant1.fromJson,
+  'FavoriteItemRequestSourceSourceVariant2':
+      FavoriteItemRequestSourceSourceVariant2.fromJson,
+  'FavoriteItemRequestSourceSourceVariant3':
+      FavoriteItemRequestSourceSourceVariant3.fromJson,
+  'FavoriteItemRequestSourceSourceVariant4':
+      FavoriteItemRequestSourceSourceVariant4.fromJson,
+  'FavoriteItemRequestSourceSourceVariant5':
+      FavoriteItemRequestSourceSourceVariant5.fromJson,
+  'FavoriteItemResponse': FavoriteItemResponse.fromJson,
+  'FavoriteItemResponseSource': FavoriteItemResponseSource.fromJson,
   'FavoriteMemeResponse': FavoriteMemeResponse.fromJson,
+  'FavoritesAssignmentResponse': FavoritesAssignmentResponse.fromJson,
+  'FavoritesSearchResponse': FavoritesSearchResponse.fromJson,
+  'FavoritesStateResponse': FavoritesStateResponse.fromJson,
   'FollowedChannelResponse': FollowedChannelResponse.fromJson,
   'ForgotPasswordRequest': ForgotPasswordRequest.fromJson,
   'ForumTagRequest': ForumTagRequest.fromJson,
@@ -383,6 +421,15 @@ tolerantModelFactories = <String, Object Function(Map<String, Object?>)>{
   'GuildRolePositionsRequestItem': GuildRolePositionsRequestItem.fromJson,
   'GuildRoleResponse': GuildRoleResponse.fromJson,
   'GuildRoleUpdateRequest': GuildRoleUpdateRequest.fromJson,
+  'GuildSelfAssignableRoleResponse': GuildSelfAssignableRoleResponse.fromJson,
+  'GuildSelfAssignableRoleSectionResponse':
+      GuildSelfAssignableRoleSectionResponse.fromJson,
+  'GuildSelfAssignableRoleSectionsUpdateRequest':
+      GuildSelfAssignableRoleSectionsUpdateRequest.fromJson,
+  'GuildSelfAssignableRoleSectionsUpdateRequestSections':
+      GuildSelfAssignableRoleSectionsUpdateRequestSections.fromJson,
+  'GuildSelfAssignableRoleSectionsUpdateRequestSectionsRoles':
+      GuildSelfAssignableRoleSectionsUpdateRequestSectionsRoles.fromJson,
   'GuildStageVoiceChannelCreateRequest':
       GuildStageVoiceChannelCreateRequest.fromJson,
   'GuildStageVoiceChannelCreateRequestPermissionOverwrites':
@@ -509,6 +556,16 @@ tolerantModelFactories = <String, Object Function(Map<String, Object?>)>{
   'MessageDsaReportFlowRequest': MessageDsaReportFlowRequest.fromJson,
   'MessageEmbedChildResponse': MessageEmbedChildResponse.fromJson,
   'MessageEmbedResponse': MessageEmbedResponse.fromJson,
+  'MessagePollResponse': MessagePollResponse.fromJson,
+  'MessagePollResponseAnswers': MessagePollResponseAnswers.fromJson,
+  'MessagePollResponseAnswersPollMedia':
+      MessagePollResponseAnswersPollMedia.fromJson,
+  'MessagePollResponseAnswersPollMediaEmoji':
+      MessagePollResponseAnswersPollMediaEmoji.fromJson,
+  'MessagePollResponseQuestion': MessagePollResponseQuestion.fromJson,
+  'MessagePollResponseResults': MessagePollResponseResults.fromJson,
+  'MessagePollResponseResultsAnswerCounts':
+      MessagePollResponseResultsAnswerCounts.fromJson,
   'MessagePurgeResponse': MessagePurgeResponse.fromJson,
   'MessageReactionResponse': MessageReactionResponse.fromJson,
   'MessageReactionResponseEmoji': MessageReactionResponseEmoji.fromJson,
@@ -528,12 +585,6 @@ tolerantModelFactories = <String, Object Function(Map<String, Object?>)>{
       MessageSearchResponseMessageSearchResultsResponse.fromJson,
   'MessageSearchResponseVariant2': MessageSearchResponseVariant2.fromJson,
   'MessageSearchResultsResponse': MessageSearchResultsResponse.fromJson,
-  'MessageSearchResultsResponseMessages':
-      MessageSearchResultsResponseMessages.fromJson,
-  'MessageSearchResultsResponseMessagesCall':
-      MessageSearchResultsResponseMessagesCall.fromJson,
-  'MessageSearchResultsResponseMessagesMessageReference':
-      MessageSearchResultsResponseMessagesMessageReference.fromJson,
   'MessageSnapshotResponse': MessageSnapshotResponse.fromJson,
   'MessageStickerResponse': MessageStickerResponse.fromJson,
   'MfaBackupCodesChallengeRegenerateRequest':
@@ -627,8 +678,6 @@ tolerantModelFactories = <String, Object Function(Map<String, Object?>)>{
       OperatorPassVisionaryTurnOnRequestWallWallVariant1.fromJson,
   'OperatorPassVisionaryTurnOnRequestWallWallVariant2':
       OperatorPassVisionaryTurnOnRequestWallWallVariant2.fromJson,
-  'OperatorPassWaitlistUnsubscribeResponse':
-      OperatorPassWaitlistUnsubscribeResponse.fromJson,
   'OperatorPassWallOperatorResponse': OperatorPassWallOperatorResponse.fromJson,
   'OperatorPassWallResponse': OperatorPassWallResponse.fromJson,
   'OperatorPassWithdrawRequest': OperatorPassWithdrawRequest.fromJson,
@@ -679,11 +728,22 @@ tolerantModelFactories = <String, Object Function(Map<String, Object?>)>{
   'PlutoniumPageAssignmentResponse': PlutoniumPageAssignmentResponse.fromJson,
   'PlutoniumWithdrawRequest': PlutoniumWithdrawRequest.fromJson,
   'PlutoniumWithdrawalResponse': PlutoniumWithdrawalResponse.fromJson,
+  'PollAnswerVotersResponse': PollAnswerVotersResponse.fromJson,
+  'PollCreateRequest': PollCreateRequest.fromJson,
+  'PollCreateRequestAnswers': PollCreateRequestAnswers.fromJson,
+  'PollCreateRequestAnswersPollMedia':
+      PollCreateRequestAnswersPollMedia.fromJson,
+  'PollCreateRequestAnswersPollMediaEmoji':
+      PollCreateRequestAnswersPollMediaEmoji.fromJson,
+  'PollCreateRequestQuestion': PollCreateRequestQuestion.fromJson,
+  'PollVoteRequest': PollVoteRequest.fromJson,
+  'PollsAssignmentResponse': PollsAssignmentResponse.fromJson,
   'PreloadMessagesRequest': PreloadMessagesRequest.fromJson,
   'PremiumBillingPaymentMethodResponse':
       PremiumBillingPaymentMethodResponse.fromJson,
   'PremiumBillingSubscriptionResponse':
       PremiumBillingSubscriptionResponse.fromJson,
+  'PremiumPriceAnnouncement': PremiumPriceAnnouncement.fromJson,
   'PremiumPricingState': PremiumPricingState.fromJson,
   'PremiumStateResponse': PremiumStateResponse.fromJson,
   'PremiumStateResponseActual': PremiumStateResponseActual.fromJson,
@@ -771,9 +831,27 @@ tolerantModelFactories = <String, Object Function(Map<String, Object?>)>{
   'RtcRegionResponse': RtcRegionResponse.fromJson,
   'SaveMessageRequest': SaveMessageRequest.fromJson,
   'SavedMessageEntryResponse': SavedMessageEntryResponse.fromJson,
+  'SavedMessageItemListResponse': SavedMessageItemListResponse.fromJson,
+  'SavedMessageItemResponse': SavedMessageItemResponse.fromJson,
+  'SavedMessageItemResponseMessage': SavedMessageItemResponseMessage.fromJson,
+  'SavedMessageItemResponseMessageCall':
+      SavedMessageItemResponseMessageCall.fromJson,
+  'SavedMessageItemResponseMessageMessageReference':
+      SavedMessageItemResponseMessageMessageReference.fromJson,
+  'SavedMessageItemResponseOrigin': SavedMessageItemResponseOrigin.fromJson,
+  'SavedMessageItemResponseOriginChannel':
+      SavedMessageItemResponseOriginChannel.fromJson,
+  'SavedMessageItemResponseOriginGuild':
+      SavedMessageItemResponseOriginGuild.fromJson,
+  'SavedMessageItemResponseOriginThreadParent':
+      SavedMessageItemResponseOriginThreadParent.fromJson,
+  'SavedMessageItemResponseSource': SavedMessageItemResponseSource.fromJson,
+  'SavedMessageSearchResponse': SavedMessageSearchResponse.fromJson,
   'ScheduledSwitchToListPriceResponse':
       ScheduledSwitchToListPriceResponse.fromJson,
   'SearchIndexNotReadyResponse': SearchIndexNotReadyResponse.fromJson,
+  'SelfAssignableRolesAssignmentResponse':
+      SelfAssignableRolesAssignmentResponse.fromJson,
   'SelfServeRefundEligibilityResponse':
       SelfServeRefundEligibilityResponse.fromJson,
   'SelfServeRefundResponse': SelfServeRefundResponse.fromJson,
@@ -865,6 +943,7 @@ tolerantModelFactories = <String, Object Function(Map<String, Object?>)>{
   'UnfurlRequest': UnfurlRequest.fromJson,
   'UnregisterMobileDeviceRequest': UnregisterMobileDeviceRequest.fromJson,
   'UpdateConnectionRequest': UpdateConnectionRequest.fromJson,
+  'UpdateFavoriteItemRequest': UpdateFavoriteItemRequest.fromJson,
   'UpdateFavoriteMemeBodySchema': UpdateFavoriteMemeBodySchema.fromJson,
   'UpdateGiftClaimRulesRequest': UpdateGiftClaimRulesRequest.fromJson,
   'UpdatePremiumPerksDisabledRequest':
@@ -922,9 +1001,6 @@ tolerantModelFactories = <String, Object Function(Map<String, Object?>)>{
   'VoiceJoinResponse': VoiceJoinResponse.fromJson,
   'VoiceNodeResponse': VoiceNodeResponse.fromJson,
   'VoiceP2pAssignmentResponse': VoiceP2pAssignmentResponse.fromJson,
-  'VoiceP2pConnectionReportsRequest': VoiceP2pConnectionReportsRequest.fromJson,
-  'VoiceP2pConnectionReportsRequestReports':
-      VoiceP2pConnectionReportsRequestReports.fromJson,
   'VoiceServerHealthResponse': VoiceServerHealthResponse.fromJson,
   'VoiceStateResponse': VoiceStateResponse.fromJson,
   'VoiceStateUpdateSelfRequest': VoiceStateUpdateSelfRequest.fromJson,

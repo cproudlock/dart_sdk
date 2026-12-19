@@ -35,44 +35,14 @@ enum ApiErrorCode {
   adminApiKeyNotFound('ADMIN_API_KEY_NOT_FOUND'),
   @JsonValue('ALREADY_FRIENDS')
   alreadyFriends('ALREADY_FRIENDS'),
-  @JsonValue('AGE_RANGE_NOT_ADULT')
-  ageRangeNotAdult('AGE_RANGE_NOT_ADULT'),
-  @JsonValue('AGE_RANGE_NOT_NEEDED')
-  ageRangeNotNeeded('AGE_RANGE_NOT_NEEDED'),
-  @JsonValue('AGE_RANGE_SOURCE_NOT_VERIFIED')
-  ageRangeSourceNotVerified('AGE_RANGE_SOURCE_NOT_VERIFIED'),
-  @JsonValue('APP_ATTEST_NOT_AVAILABLE')
-  appAttestNotAvailable('APP_ATTEST_NOT_AVAILABLE'),
-  @JsonValue('APP_ATTEST_KEY_NOT_REGISTERED')
-  appAttestKeyNotRegistered('APP_ATTEST_KEY_NOT_REGISTERED'),
-  @JsonValue('APP_ATTEST_KEY_IN_USE')
-  appAttestKeyInUse('APP_ATTEST_KEY_IN_USE'),
-  @JsonValue('APP_ATTEST_CHALLENGE_INVALID')
-  appAttestChallengeInvalid('APP_ATTEST_CHALLENGE_INVALID'),
-  @JsonValue('APP_ATTEST_ATTESTATION_INVALID')
-  appAttestAttestationInvalid('APP_ATTEST_ATTESTATION_INVALID'),
-  @JsonValue('APP_ATTEST_ASSERTION_INVALID')
-  appAttestAssertionInvalid('APP_ATTEST_ASSERTION_INVALID'),
-  @JsonValue('APP_ATTEST_REQUEST_INVALID')
-  appAttestRequestInvalid('APP_ATTEST_REQUEST_INVALID'),
-  @JsonValue('PLAY_INTEGRITY_NOT_AVAILABLE')
-  playIntegrityNotAvailable('PLAY_INTEGRITY_NOT_AVAILABLE'),
-  @JsonValue('PLAY_INTEGRITY_REQUEST_INVALID')
-  playIntegrityRequestInvalid('PLAY_INTEGRITY_REQUEST_INVALID'),
-  @JsonValue('PLAY_INTEGRITY_CHALLENGE_INVALID')
-  playIntegrityChallengeInvalid('PLAY_INTEGRITY_CHALLENGE_INVALID'),
-  @JsonValue('PLAY_INTEGRITY_TOKEN_INVALID')
-  playIntegrityTokenInvalid('PLAY_INTEGRITY_TOKEN_INVALID'),
   @JsonValue('PLAY_INTEGRITY_APP_NOT_RECOGNIZED')
   playIntegrityAppNotRecognized('PLAY_INTEGRITY_APP_NOT_RECOGNIZED'),
-  @JsonValue('PLAY_INTEGRITY_DEVICE_NOT_TRUSTED')
-  playIntegrityDeviceNotTrusted('PLAY_INTEGRITY_DEVICE_NOT_TRUSTED'),
-  @JsonValue('PLAY_INTEGRITY_UNAVAILABLE')
-  playIntegrityUnavailable('PLAY_INTEGRITY_UNAVAILABLE'),
   @JsonValue('BOTS_CANNOT_CREATE_GUILDS')
   botsCannotCreateGuilds('BOTS_CANNOT_CREATE_GUILDS'),
   @JsonValue('BOTS_CANNOT_SEND_FRIEND_REQUESTS')
   botsCannotSendFriendRequests('BOTS_CANNOT_SEND_FRIEND_REQUESTS'),
+  @JsonValue('BOTS_CANNOT_VOTE')
+  botsCannotVote('BOTS_CANNOT_VOTE'),
   @JsonValue('BOT_ALREADY_IN_GUILD')
   botAlreadyInGuild('BOT_ALREADY_IN_GUILD'),
   @JsonValue('BOT_IS_PRIVATE')
@@ -89,10 +59,16 @@ enum ApiErrorCode {
   callAlreadyExists('CALL_ALREADY_EXISTS'),
   @JsonValue('CANNOT_EDIT_OTHER_USER_MESSAGE')
   cannotEditOtherUserMessage('CANNOT_EDIT_OTHER_USER_MESSAGE'),
+  @JsonValue('CANNOT_EDIT_POLL_MESSAGE')
+  cannotEditPollMessage('CANNOT_EDIT_POLL_MESSAGE'),
+  @JsonValue('CANNOT_END_OTHER_USERS_POLL')
+  cannotEndOtherUsersPoll('CANNOT_END_OTHER_USERS_POLL'),
   @JsonValue('CANNOT_EXECUTE_ON_DM')
   cannotExecuteOnDm('CANNOT_EXECUTE_ON_DM'),
   @JsonValue('CANNOT_BLOCK_SYSTEM_USER')
   cannotBlockSystemUser('CANNOT_BLOCK_SYSTEM_USER'),
+  @JsonValue('CANNOT_FORWARD_POLL')
+  cannotForwardPoll('CANNOT_FORWARD_POLL'),
   @JsonValue('CANNOT_MODIFY_SYSTEM_WEBHOOK')
   cannotModifySystemWebhook('CANNOT_MODIFY_SYSTEM_WEBHOOK'),
   @JsonValue('CANNOT_REDEEM_PLUTONIUM_WITH_VISIONARY')
@@ -105,6 +81,8 @@ enum ApiErrorCode {
   cannotReportOwnMessage('CANNOT_REPORT_OWN_MESSAGE'),
   @JsonValue('CANNOT_REPORT_YOURSELF')
   cannotReportYourself('CANNOT_REPORT_YOURSELF'),
+  @JsonValue('CANNOT_SELECT_MULTIPLE_ANSWERS')
+  cannotSelectMultipleAnswers('CANNOT_SELECT_MULTIPLE_ANSWERS'),
   @JsonValue('CANNOT_SEND_EMPTY_MESSAGE')
   cannotSendEmptyMessage('CANNOT_SEND_EMPTY_MESSAGE'),
   @JsonValue('CANNOT_SEND_FRIEND_REQUEST_TO_BLOCKED_USER')
@@ -119,6 +97,10 @@ enum ApiErrorCode {
   ),
   @JsonValue('CANNOT_SEND_MESSAGES_TO_USER')
   cannotSendMessagesToUser('CANNOT_SEND_MESSAGES_TO_USER'),
+  @JsonValue('CANNOT_SEND_POLL_IN_CHANNEL')
+  cannotSendPollInChannel('CANNOT_SEND_POLL_IN_CHANNEL'),
+  @JsonValue('CANNOT_SEND_POLL_IN_PERSONAL_NOTES')
+  cannotSendPollInPersonalNotes('CANNOT_SEND_POLL_IN_PERSONAL_NOTES'),
   @JsonValue('CANNOT_TRANSFER_OWNERSHIP_TO_BOT')
   cannotTransferOwnershipToBot('CANNOT_TRANSFER_OWNERSHIP_TO_BOT'),
   @JsonValue('CAPTCHA_REQUIRED')
@@ -131,6 +113,8 @@ enum ApiErrorCode {
   channelHasThreads('CHANNEL_HAS_THREADS'),
   @JsonValue('CHANNEL_TYPE_CONVERSION_NOT_SUPPORTED')
   channelTypeConversionNotSupported('CHANNEL_TYPE_CONVERSION_NOT_SUPPORTED'),
+  @JsonValue('CLIENT_UPDATE_REQUIRED')
+  clientUpdateRequired('CLIENT_UPDATE_REQUIRED'),
   @JsonValue('COMMUNICATION_DISABLED')
   communicationDisabled('COMMUNICATION_DISABLED'),
   @JsonValue('COMMUNITY_MEMBER_DMS_DISABLED')
@@ -159,6 +143,8 @@ enum ApiErrorCode {
   discoveryApplicationAlreadyReviewed('DISCOVERY_APPLICATION_ALREADY_REVIEWED'),
   @JsonValue('DISCOVERY_APPLICATION_NOT_FOUND')
   discoveryApplicationNotFound('DISCOVERY_APPLICATION_NOT_FOUND'),
+  @JsonValue('DISCOVERY_APPLICATIONS_PAUSED')
+  discoveryApplicationsPaused('DISCOVERY_APPLICATIONS_PAUSED'),
   @JsonValue('DISCOVERY_DISABLED')
   discoveryDisabled('DISCOVERY_DISABLED'),
   @JsonValue('DISCOVERY_INSUFFICIENT_MEMBERS')
@@ -221,6 +207,8 @@ enum ApiErrorCode {
   publishedMessageEditRateLimited('PUBLISHED_MESSAGE_EDIT_RATE_LIMITED'),
   @JsonValue('PURCHASE_EMAIL_VERIFICATION_REQUIRED')
   purchaseEmailVerificationRequired('PURCHASE_EMAIL_VERIFICATION_REQUIRED'),
+  @JsonValue('POLL_VOTE_EMAIL_VERIFICATION_REQUIRED')
+  pollVoteEmailVerificationRequired('POLL_VOTE_EMAIL_VERIFICATION_REQUIRED'),
   @JsonValue('REACTION_EMAIL_VERIFICATION_REQUIRED')
   reactionEmailVerificationRequired('REACTION_EMAIL_VERIFICATION_REQUIRED'),
   @JsonValue('REPORT_EMAIL_VERIFICATION_REQUIRED')
@@ -361,6 +349,8 @@ enum ApiErrorCode {
   globalIpBanned('GLOBAL_IP_BANNED'),
   @JsonValue('GLOBAL_IP_TEMPORARILY_BANNED')
   globalIpTemporarilyBanned('GLOBAL_IP_TEMPORARILY_BANNED'),
+  @JsonValue('GLOBAL_NETWORK_NOT_ALLOWED')
+  globalNetworkNotAllowed('GLOBAL_NETWORK_NOT_ALLOWED'),
   @JsonValue('IP_BAN_DECLINED')
   ipBanDeclined('IP_BAN_DECLINED'),
   @JsonValue('IP_BAN_LINKED_TO_DECISION')
@@ -403,8 +393,12 @@ enum ApiErrorCode {
   maxPinnedThreadsInForum('MAX_PINNED_THREADS_IN_FORUM'),
   @JsonValue('MAX_INVITES')
   maxInvites('MAX_INVITES'),
+  @JsonValue('MAX_POLL_VOTES')
+  maxPollVotes('MAX_POLL_VOTES'),
   @JsonValue('MAX_REACTIONS')
   maxReactions('MAX_REACTIONS'),
+  @JsonValue('MAX_SELF_ASSIGNED_ROLES')
+  maxSelfAssignedRoles('MAX_SELF_ASSIGNED_ROLES'),
   @JsonValue('MAX_STICKERS')
   maxStickers('MAX_STICKERS'),
   @JsonValue('MAX_THREAD_MEMBERS')
@@ -445,12 +439,20 @@ enum ApiErrorCode {
   noUsersWithFluxertagExist('NO_USERS_WITH_FLUXERTAG_EXIST'),
   @JsonValue('NOT_A_BOT_APPLICATION')
   notABotApplication('NOT_A_BOT_APPLICATION'),
+  @JsonValue('NOT_A_POLL_MESSAGE')
+  notAPollMessage('NOT_A_POLL_MESSAGE'),
   @JsonValue('NOT_FRIENDS_WITH_USER')
   notFriendsWithUser('NOT_FRIENDS_WITH_USER'),
   @JsonValue('NSFW_CONTENT_AGE_RESTRICTED')
   nsfwContentAgeRestricted('NSFW_CONTENT_AGE_RESTRICTED'),
   @JsonValue('PASSKEY_AUTHENTICATION_FAILED')
   passkeyAuthenticationFailed('PASSKEY_AUTHENTICATION_FAILED'),
+  @JsonValue('PASSKEY_CONFIRMATION_REQUIRED')
+  passkeyConfirmationRequired('PASSKEY_CONFIRMATION_REQUIRED'),
+  @JsonValue('POLL_EXPIRED')
+  pollExpired('POLL_EXPIRED'),
+  @JsonValue('POLLS_UNAVAILABLE')
+  pollsUnavailable('POLLS_UNAVAILABLE'),
   @JsonValue('PREMIUM_PURCHASE_BLOCKED')
   premiumPurchaseBlocked('PREMIUM_PURCHASE_BLOCKED'),
   @JsonValue('PREVIEW_MUST_BE_JPEG')
@@ -493,16 +495,6 @@ enum ApiErrorCode {
   ssoRequired('SSO_REQUIRED'),
   @JsonValue('LOCAL_SIGN_IN_METHOD_REQUIRED')
   localSignInMethodRequired('LOCAL_SIGN_IN_METHOD_REQUIRED'),
-  @JsonValue('STORE_BILLING_UNAVAILABLE')
-  storeBillingUnavailable('STORE_BILLING_UNAVAILABLE'),
-  @JsonValue('STORE_NOTIFICATION_UNAUTHORIZED')
-  storeNotificationUnauthorized('STORE_NOTIFICATION_UNAUTHORIZED'),
-  @JsonValue('STORE_PURCHASE_INVALID')
-  storePurchaseInvalid('STORE_PURCHASE_INVALID'),
-  @JsonValue('STORE_PURCHASE_OWNED_BY_OTHER_ACCOUNT')
-  storePurchaseOwnedByOtherAccount('STORE_PURCHASE_OWNED_BY_OTHER_ACCOUNT'),
-  @JsonValue('STORE_PURCHASE_SANDBOX_NOT_ENTITLED')
-  storePurchaseSandboxNotEntitled('STORE_PURCHASE_SANDBOX_NOT_ENTITLED'),
   @JsonValue('STREAM_KEY_CHANNEL_MISMATCH')
   streamKeyChannelMismatch('STREAM_KEY_CHANNEL_MISMATCH'),
   @JsonValue('STREAM_KEY_SCOPE_MISMATCH')
@@ -549,14 +541,6 @@ enum ApiErrorCode {
   personalNotesDisabled('PERSONAL_NOTES_DISABLED'),
   @JsonValue('NEW_CONVERSATIONS_LIMITED')
   newConversationsLimited('NEW_CONVERSATIONS_LIMITED'),
-  @JsonValue('DONATION_AMOUNT_INVALID')
-  donationAmountInvalid('DONATION_AMOUNT_INVALID'),
-  @JsonValue('DONATION_MAGIC_LINK_EXPIRED')
-  donationMagicLinkExpired('DONATION_MAGIC_LINK_EXPIRED'),
-  @JsonValue('DONATION_MAGIC_LINK_INVALID')
-  donationMagicLinkInvalid('DONATION_MAGIC_LINK_INVALID'),
-  @JsonValue('DONATION_MAGIC_LINK_USED')
-  donationMagicLinkUsed('DONATION_MAGIC_LINK_USED'),
   @JsonValue('OPERATOR_PASS_DELIVERY_CONSENT_REQUIRED')
   operatorPassDeliveryConsentRequired(
     'OPERATOR_PASS_DELIVERY_CONSENT_REQUIRED',
@@ -607,8 +591,6 @@ enum ApiErrorCode {
   unknownOperatorPassReleaseEntry('UNKNOWN_OPERATOR_PASS_RELEASE_ENTRY'),
   @JsonValue('OPERATOR_PASS_PRICE_CHANGED')
   operatorPassPriceChanged('OPERATOR_PASS_PRICE_CHANGED'),
-  @JsonValue('OPERATOR_PASS_WAITLIST_TOKEN_INVALID')
-  operatorPassWaitlistTokenInvalid('OPERATOR_PASS_WAITLIST_TOKEN_INVALID'),
   @JsonValue('OPERATOR_PASS_REMOVAL_LIMITED_FIRST')
   operatorPassRemovalLimitedFirst('OPERATOR_PASS_REMOVAL_LIMITED_FIRST'),
   @JsonValue('OPERATOR_PASS_REMOVAL_NOTICE_REQUIRED')
@@ -663,6 +645,8 @@ enum ApiErrorCode {
   ),
   @JsonValue('UNCLAIMED_ACCOUNT_CANNOT_ADD_REACTIONS')
   unclaimedAccountCannotAddReactions('UNCLAIMED_ACCOUNT_CANNOT_ADD_REACTIONS'),
+  @JsonValue('UNCLAIMED_ACCOUNT_CANNOT_VOTE')
+  unclaimedAccountCannotVote('UNCLAIMED_ACCOUNT_CANNOT_VOTE'),
   @JsonValue('UNCLAIMED_ACCOUNT_CANNOT_CREATE_APPLICATIONS')
   unclaimedAccountCannotCreateApplications(
     'UNCLAIMED_ACCOUNT_CANNOT_CREATE_APPLICATIONS',
@@ -725,6 +709,8 @@ enum ApiErrorCode {
   unknownMember('UNKNOWN_MEMBER'),
   @JsonValue('UNKNOWN_MESSAGE')
   unknownMessage('UNKNOWN_MESSAGE'),
+  @JsonValue('UNKNOWN_POLL_ANSWER')
+  unknownPollAnswer('UNKNOWN_POLL_ANSWER'),
   @JsonValue('UNKNOWN_ORIGIN_HANDOFF')
   unknownOriginHandoff('UNKNOWN_ORIGIN_HANDOFF'),
   @JsonValue('UNKNOWN_PASSKEY_BRIDGE')
@@ -737,8 +723,6 @@ enum ApiErrorCode {
   unknownRole('UNKNOWN_ROLE'),
   @JsonValue('UNKNOWN_STICKER')
   unknownSticker('UNKNOWN_STICKER'),
-  @JsonValue('UNKNOWN_STORE_PURCHASE')
-  unknownStorePurchase('UNKNOWN_STORE_PURCHASE'),
   @JsonValue('UNKNOWN_THREAD_MEMBER')
   unknownThreadMember('UNKNOWN_THREAD_MEMBER'),
   @JsonValue('UNKNOWN_USER_FLAG')
@@ -869,10 +853,20 @@ enum ApiErrorCode {
   cannotChangeChannelType('CANNOT_CHANGE_CHANNEL_TYPE'),
   @JsonValue('STAGE_CHANNELS_UNAVAILABLE')
   stageChannelsUnavailable('STAGE_CHANNELS_UNAVAILABLE'),
+  @JsonValue('SELF_ASSIGNABLE_ROLES_UNAVAILABLE')
+  selfAssignableRolesUnavailable('SELF_ASSIGNABLE_ROLES_UNAVAILABLE'),
   @JsonValue('STAGE_CLIENT_UNSUPPORTED')
   stageClientUnsupported('STAGE_CLIENT_UNSUPPORTED'),
   @JsonValue('STAGE_UNAVAILABLE')
   stageUnavailable('STAGE_UNAVAILABLE'),
+  @JsonValue('UNKNOWN_FAVORITE_ITEM')
+  unknownFavoriteItem('UNKNOWN_FAVORITE_ITEM'),
+  @JsonValue('FAVORITE_ITEM_UNAVAILABLE')
+  favoriteItemUnavailable('FAVORITE_ITEM_UNAVAILABLE'),
+  @JsonValue('FAVORITE_FILE_MISMATCH')
+  favoriteFileMismatch('FAVORITE_FILE_MISMATCH'),
+  @JsonValue('FAVORITES_UNAVAILABLE')
+  favoritesUnavailable('FAVORITES_UNAVAILABLE'),
 
   /// Default value for all unparsed values, allows backward compatibility when adding new values on the backend.
   $unknown(null);

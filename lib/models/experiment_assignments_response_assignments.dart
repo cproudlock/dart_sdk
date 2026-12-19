@@ -9,6 +9,9 @@ import 'channel_threads_assignment_response.dart';
 import 'plutonium_page_assignment_response.dart';
 import 'voice_p2p_assignment_response.dart';
 import 'guild_visits_assignment_response.dart';
+import 'self_assignable_roles_assignment_response.dart';
+import 'polls_assignment_response.dart';
+import 'favorites_assignment_response.dart';
 
 part 'experiment_assignments_response_assignments.g.dart';
 
@@ -20,6 +23,9 @@ class ExperimentAssignmentsResponseAssignments {
     this.plutoniumPage,
     this.voiceP2p,
     this.guildVisits,
+    this.selfAssignableRoles,
+    this.polls,
+    this.favorites,
   });
 
   factory ExperimentAssignmentsResponseAssignments.fromJson(
@@ -36,6 +42,12 @@ class ExperimentAssignmentsResponseAssignments {
   final VoiceP2pAssignmentResponse? voiceP2p;
   @JsonKey(includeIfNull: false, name: 'guild_visits')
   final GuildVisitsAssignmentResponse? guildVisits;
+  @JsonKey(includeIfNull: false, name: 'self_assignable_roles')
+  final SelfAssignableRolesAssignmentResponse? selfAssignableRoles;
+  @JsonKey(includeIfNull: false)
+  final PollsAssignmentResponse? polls;
+  @JsonKey(includeIfNull: false)
+  final FavoritesAssignmentResponse? favorites;
 
   Map<String, Object?> toJson() =>
       _$ExperimentAssignmentsResponseAssignmentsToJson(this);

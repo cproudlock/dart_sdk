@@ -21,6 +21,12 @@ WebhookMessageRequest _$WebhookMessageRequestFromJson(
             ?.map((e) => RichEmbedRequest.fromJson(e as Map<String, dynamic>))
             .toList(),
       ),
+      poll: $checkedConvert(
+        'poll',
+        (v) => v == null
+            ? null
+            : PollCreateRequest.fromJson(v as Map<String, dynamic>),
+      ),
       messageReference: $checkedConvert(
         'message_reference',
         (v) => v == null
@@ -36,6 +42,10 @@ WebhookMessageRequest _$WebhookMessageRequestFromJson(
       nonce: $checkedConvert('nonce', (v) => v as MessageNonceRequest?),
       favoriteMemeId: $checkedConvert(
         'favorite_meme_id',
+        (v) => v as SnowflakeType?,
+      ),
+      favoriteItemId: $checkedConvert(
+        'favorite_item_id',
         (v) => v as SnowflakeType?,
       ),
       stickerIds: $checkedConvert(
@@ -67,6 +77,7 @@ WebhookMessageRequest _$WebhookMessageRequestFromJson(
     'messageReference': 'message_reference',
     'allowedMentions': 'allowed_mentions',
     'favoriteMemeId': 'favorite_meme_id',
+    'favoriteItemId': 'favorite_item_id',
     'stickerIds': 'sticker_ids',
     'avatarUrl': 'avatar_url',
     'threadName': 'thread_name',
@@ -79,11 +90,13 @@ Map<String, dynamic> _$WebhookMessageRequestToJson(
 ) => <String, dynamic>{
   'content': ?instance.content,
   'embeds': ?instance.embeds,
+  'poll': ?instance.poll,
   'message_reference': ?instance.messageReference,
   'allowed_mentions': ?instance.allowedMentions,
   'flags': instance.flags,
   'nonce': ?instance.nonce,
   'favorite_meme_id': ?instance.favoriteMemeId,
+  'favorite_item_id': ?instance.favoriteItemId,
   'sticker_ids': ?instance.stickerIds,
   'tts': ?instance.tts,
   'username': ?instance.username,

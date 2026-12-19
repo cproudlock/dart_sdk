@@ -287,10 +287,12 @@ class _WebhooksApi implements WebhooksApi {
     String? threadId,
     String? content,
     List<RichEmbedRequest>? embeds,
+    PollCreateRequest? poll,
     MessageReferenceRequest? messageReference,
     AllowedMentionsRequest? allowedMentions,
     String? nonce,
     String? favoriteMemeId,
+    String? favoriteItemId,
     List<String>? stickerIds,
     bool? tts,
     String? username,
@@ -313,6 +315,7 @@ class _WebhooksApi implements WebhooksApi {
       _data.fields.add(MapEntry('content', content));
     }
     _data.fields.add(MapEntry('embeds', jsonEncode(embeds)));
+    _data.fields.add(MapEntry('poll', jsonEncode(poll ?? <String, dynamic>{})));
     _data.fields.add(
       MapEntry(
         'message_reference',
@@ -330,6 +333,9 @@ class _WebhooksApi implements WebhooksApi {
     }
     if (favoriteMemeId != null) {
       _data.fields.add(MapEntry('favorite_meme_id', favoriteMemeId));
+    }
+    if (favoriteItemId != null) {
+      _data.fields.add(MapEntry('favorite_item_id', favoriteItemId));
     }
     stickerIds?.forEach((i) {
       _data.fields.add(MapEntry('sticker_ids', i));
