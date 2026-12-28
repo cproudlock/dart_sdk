@@ -4,21 +4,21 @@
 
 import 'package:json_annotation/json_annotation.dart';
 
-/// Send with favorite_item_id, or put the link in the message
 @JsonEnum()
-enum FavoriteItemResponseSendAsSendAs {
-  @JsonValue('attachment')
-  attachment('attachment'),
-  @JsonValue('link')
-  link('link'),
+enum InstanceBrandingSchemaStatusPageFormatStatusPageFormat {
+  @JsonValue('fluxer')
+  fluxer('fluxer'),
+  @JsonValue('instatus')
+  instatus('instatus'),
 
   /// Default value for all unparsed values, allows backward compatibility when adding new values on the backend.
   $unknown(null);
 
-  const FavoriteItemResponseSendAsSendAs(this.json);
+  const InstanceBrandingSchemaStatusPageFormatStatusPageFormat(this.json);
 
-  factory FavoriteItemResponseSendAsSendAs.fromJson(String json) =>
-      values.firstWhere((e) => e.json == json, orElse: () => $unknown);
+  factory InstanceBrandingSchemaStatusPageFormatStatusPageFormat.fromJson(
+    String json,
+  ) => values.firstWhere((e) => e.json == json, orElse: () => $unknown);
 
   final String? json;
 
@@ -28,6 +28,6 @@ enum FavoriteItemResponseSendAsSendAs {
   String toString() => json ?? super.toString();
 
   /// Returns all defined enum values excluding the $unknown value.
-  static List<FavoriteItemResponseSendAsSendAs> get $valuesDefined =>
-      values.where((value) => value != $unknown).toList();
+  static List<InstanceBrandingSchemaStatusPageFormatStatusPageFormat>
+  get $valuesDefined => values.where((value) => value != $unknown).toList();
 }
