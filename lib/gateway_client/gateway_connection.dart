@@ -562,6 +562,23 @@ class GatewayConnection {
     });
   }
 
+  bool requestSoundboardSounds(Iterable<String> guildIds) {
+    final List<String> uniqueIds = guildIds
+        .where((String id) => id.isNotEmpty)
+        .toSet()
+        .toList();
+    if (_state != GatewayState.connected ||
+        _channel == null ||
+        uniqueIds.isEmpty) {
+      return false;
+    }
+    _send(<String, Object?>{
+      'op': GatewayOpcodes.requestSoundboardSounds,
+      'd': <String, Object?>{'guild_ids': uniqueIds},
+    });
+    return true;
+  }
+
   void requestChannelMemberCounts({
     required String guildId,
     required List<String> channelIds,
@@ -634,10 +651,7 @@ class GatewayConnection {
       data.putIfAbsent('longitude', () => longitude);
     }
     final bool joins = update.connectionId == null || update.p2p == false;
-    if (supportsFluxerVoice &&
-        joins &&
-        update.channelId != null &&
-        update.p2p != true) {
+    if (supportsFluxerVoice && joins && update.channelId != null) {
       data['fluxer_voice'] = true;
     }
     _send({'op': GatewayOpcodes.voiceStateUpdate, 'd': data});

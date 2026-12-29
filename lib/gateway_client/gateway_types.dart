@@ -5,6 +5,7 @@ import 'package:fluxer_dart/models/guild_member_response.dart';
 import 'package:fluxer_dart/models/guild_response.dart';
 import 'package:fluxer_dart/models/guild_role_response.dart';
 import 'package:fluxer_dart/models/guild_sticker_response.dart';
+import 'package:fluxer_dart/models/soundboard_sound_response.dart';
 
 class VoiceState {
   const VoiceState({
@@ -177,6 +178,7 @@ class GatewayVoiceStateUpdate {
     this.latitude,
     this.longitude,
     this.p2p,
+    this.p2pSequence,
   });
 
   final String? guildId;
@@ -193,6 +195,7 @@ class GatewayVoiceStateUpdate {
   final String? latitude;
   final String? longitude;
   final bool? p2p;
+  final int? p2pSequence;
 
   Map<String, Object?> toJson() {
     final map = <String, Object?>{
@@ -224,6 +227,9 @@ class GatewayVoiceStateUpdate {
     }
     if (p2p != null) {
       map['p2p'] = p2p;
+    }
+    if (p2pSequence != null) {
+      map['p2p_seq'] = p2pSequence;
     }
     return map;
   }
@@ -473,6 +479,8 @@ class GuildCreateData {
     this.degraded,
     this.stageInstances,
     this.stageCounts,
+    this.soundboard,
+    this.soundboardSounds = const [],
   });
 
   factory GuildCreateData.fromJson(Map<String, dynamic> json) {
@@ -530,6 +538,8 @@ class GuildCreateData {
               (e) => GatewayStageCounts.fromJson(e as Map<String, dynamic>),
             )
           : null,
+      soundboard: json['soundboard'] as bool?,
+      soundboardSounds: parseSoundboardSounds(json['soundboard_sounds']),
     );
   }
 
@@ -550,6 +560,17 @@ class GuildCreateData {
   final bool? degraded;
   final List<GatewayStageInstance>? stageInstances;
   final List<GatewayStageCounts>? stageCounts;
+  final bool? soundboard;
+  final List<SoundboardSoundResponse> soundboardSounds;
+
+  static List<SoundboardSoundResponse> parseSoundboardSounds(Object? raw) =>
+      _parseListSafe(
+        raw,
+        (e) => SoundboardSoundResponse.fromJson(<String, Object?>{
+          'available': true,
+          ...e as Map<String, Object?>,
+        }),
+      );
 
   bool get shouldTreatAsUnavailable => unavailable || !hasCompletePayload;
 
